@@ -112,7 +112,7 @@ Yours has been made for you:
 
 **https://github.com/gradsfoundry/demo**
 
-It's **public**: anyone with the link can read it, which is how you'll show your work to others. But **only you can change it**, apart from your team, who'll add things like each new week's guide. That's why you need the invitation below.
+It's **public**: anyone with the link can read it, which is how you'll show your work to others. But **only you can change it**. That's why you need the invitation below.
 
 ### Accept the invitation
 
@@ -774,4 +774,4 @@ git pull
 
 When everything in **By the end of this week** is ticked, your repo has your commits, your notes, `about-me.md`, your three scripts, and two merged pull requests. Email [admin.gradsfoundry@gmail.com](mailto:admin.gradsfoundry@gmail.com) to say you're done.
 
-**Next week you'll join the team and get your first real task.** It arrives here, in this repo, as a pull request. 🎉
+**Next week you'll join the team and get your first real task.** 🎉

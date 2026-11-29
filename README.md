@@ -2,7 +2,7 @@
 
 You'll soon be working as a **Graduate Engineer**, building and running the software behind an online store.
 
-**This repo is yours.** Each week's guide arrives here, and everything you build goes here too: your code, your commits, your pull requests. It's public, so you can share the link with anyone. Only you can change it, apart from your team, who'll add things like each new week's guide.
+**This repo is yours.** Your guide for every week is here, and everything you build goes here too: your code, your commits, your pull requests. It's public, so you can share the link with anyone, but only you can change it.
 
 ## About Grads Foundry
 
@@ -45,7 +45,7 @@ By the end you'll have built, shipped and run a real system, and you'll be able 
 
 | | |
 |---|---|
-| `weeks/` | One guide per week. Each new week arrives as a **pull request** in this repo. |
+| `weeks/` | Your guide for each week, one folder per week |
 
 Everything else, you'll add yourself.
 
