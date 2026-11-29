@@ -1,46 +1,16 @@
 # Week 1: Get ready
 
-> **Hi Demo, welcome aboard! 👋**
->
-> You'll soon be working as a **Graduate Engineer** on a real team, building and running the software behind an online store. Before that, this first week is for getting ready: setting up your laptop, and learning the handful of tools every engineer uses every day: **Git**, **Docker**, the **Linux terminal** and **bash scripts**.
->
-> Next week you'll join the team and pick up your **first real task**.
+This week is about one thing: being **ready to start**. You'll set up your laptop, and learn the handful of tools every engineer uses every day: **Git**, **Docker**, the **Linux terminal** and **bash scripts**. Take your time over it: everything after this builds on it.
 
-## About Grads Foundry
+Next week you'll join the team and pick up your **first real task**.
 
-Grads Foundry helps engineering graduates become engineers that companies want to hire.
+## How each step works
 
-A degree teaches you how things work. A job asks you to **get things done**: take a task, use the team's tools, build something that works, ship it, and fix it when it breaks. Most graduates have never done that, so most job offers go to people who have. We give you that experience: you work on a real system, the way a team does at work, one week at a time.
-
-## Your journey
-
-This is a series of weeks, each one a step closer to being ready for industry. You'll work on **one system** the whole way through, the software behind an online store, and each week adds something new to it:
-
-| Weeks | What you'll do |
-|---|---|
-| **1** | **Get ready:** your laptop, and the everyday tools (this week) |
-| 2–4 | Build the store's services in Python, and package them with Docker |
-| 5–7 | Work as a team, and check and ship every change automatically |
-| 8–10 | Add sign-in, run it all on Kubernetes, and watch it with monitoring |
-| 11–13 | Put it in the cloud, add an AI assistant, and secure how the services trust each other |
-| 14 | Launch day |
-
-By the end you'll have built, shipped and run a real system, and you'll be able to explain every part of it. That's what you'll show employers.
-
-## Capability, not one skill
-
-We don't teach you one skill in depth. You won't be a Git expert or a Linux expert by Friday, and you don't need to be.
-
-What matters at work is **capability**: putting tools together to get a real job done, understanding how the pieces fit, and fixing things when they break. Tools change every few years; that doesn't.
-
-So in each step of this guide:
 1. **First, a few lines on what it is, and why it matters.** Read these properly: they're the part you'll still remember in a year.
 2. **Then you do it**, on your own laptop.
 3. **📖 Go deeper:** a link to the tool's official documentation, for when you're curious or need more. It's optional: you don't need it to finish the week.
 
-## This week
-
-This week is about one thing: being **ready to start**. Take your time over it. Everything after this builds on it.
+## Your week
 
 **Time:** about 10 hours. A good pace is about 2 hours a day:
 
