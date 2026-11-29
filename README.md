@@ -6,9 +6,25 @@ You'll soon be working as a **Graduate Engineer**, building and running the soft
 
 ## About Grads Foundry
 
-Grads Foundry helps engineering graduates become engineers that companies want to hire.
+College teaches you the **theory** of building software. Your first job needs the **practice** of it: pick up a task, build it, ship it, watch it break, and fix it. Most graduates only get that experience by luck: an internship, the right contact, the right college. Grads Foundry gives it to you on purpose.
 
-A degree teaches you how things work. A job asks you to **get things done**: take a task, use the team's tools, build something that works, ship it, and fix it when it breaks. Most graduates have never done that, so most job offers go to people who have. We give you that experience: you work on a real system, the way a team does at work, one week at a time.
+We believe getting into the industry is the harder half of the game. How far you grow once you're in is up to you: your interest, your work, your choices. Our job is getting you through the door.
+
+## Skills aren't capability
+
+Knowing how to crack an egg, measure flour and set a timer are **skills**. Baking a wedding cake from scratch, putting every skill together with the right tools, a full recipe and real time pressure, is a **capability**. Most places teach you to crack eggs. We help you bake the cake.
+
+| What we don't do | What we do |
+|---|---|
+| Teach one tool or language in depth: a Python course, an AWS course | Use tools to get real work done, and explain each one just enough to use it well |
+| Video lectures and quizzes | Real work in your own repo: commits, pull requests, services that run |
+| A toy project you build once, then throw away | One system that grows week by week, the way it does at work |
+| Tell you exactly what's wrong | Things break, and you find out why, and fix it |
+| A completion certificate | Evidence an employer can open in 30 seconds: **this repo** |
+
+## It's not about writing code anymore
+
+AI already writes code faster, and often cleaner, than most of us. What matters now is understanding the **system, end to end**: how the pieces fit together, what's safe to ship, and how to fix it when it breaks. AI can hand you a function. It can't own the outcome. That's the part you'll learn here, and it holds up whatever language, tool or AI model comes next.
 
 ## Your journey
 
@@ -24,12 +40,6 @@ This is a series of weeks, each one a step closer to being ready for industry. Y
 | 14 | Launch day |
 
 By the end you'll have built, shipped and run a real system, and you'll be able to explain every part of it. That's what you'll show employers.
-
-## Capability, not one skill
-
-We don't teach you one skill in depth. You won't be a Git expert or a Linux expert after a week, and you don't need to be.
-
-What matters at work is **capability**: putting tools together to get a real job done, understanding how the pieces fit, and fixing things when they break. Tools change every few years; that doesn't.
 
 ## What's in this repo
 
