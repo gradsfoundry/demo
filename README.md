@@ -1,12 +1,12 @@
 # Welcome aboard, Demo 👋
 
-> You've probably filled in more application forms than you can count. Sat the aptitude tests. Waited for replies that never came. Read job posts asking for *"1–2 years of experience"* for a fresher role, and wondered how you're meant to get experience if nobody will give you the first job.
+> Maybe you're in your final year, with placements coming up. Maybe you've graduated, and you're looking for your first job. Either way, you've probably filled in more application forms than you can count. Sat the aptitude tests. Waited for replies that never came. Read job posts asking for *"1–2 years of experience"* for a fresher role, and wondered how you're meant to get experience if nobody will give you the first job.
 >
 > Maybe you've started to wonder if you're good enough. **You are.** What's missing isn't talent. It's experience: the kind most people only get once they're already inside a company. So that's what we're going to give you.
 
 Every interview asks the same question: ***"Tell me about something you've built."*** In a few weeks you'll have a real answer, and you'll be able to show it.
 
-Soon you'll be working as a **Graduate Engineer**, building and running the software behind an online store, the way a real team does: real tasks, real tools, things that break, and you fixing them.
+Soon you'll be working as a **Graduate Engineer**, building and running the software behind an online store, the way a real team does. It's **hands-on** from the first day: real tasks, real tools, things that break, and you fixing them.
 
 **This repo is yours.** Your guide for every week is here, and everything you build goes here too: your code, your commits, your pull requests. It's public, so you can share the link with anyone, but only you can change it. By the end, it's the proof of what you can do.
 
