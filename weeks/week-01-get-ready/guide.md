@@ -6,9 +6,9 @@ Next week you'll join the team and pick up your **first real task**.
 
 ## How each step works
 
-1. **First, a few lines on what it is, and why it matters.** Read these properly: they're the part you'll still remember in a year.
-2. **Then you do it**, on your own laptop.
-3. **📖 Go deeper:** a link to the tool's official documentation, for when you're curious or need more. It's optional: you don't need it to finish the week.
+1. **📖 Official docs:** a link to the tool's own documentation, at the top of every step. Use it whenever you want more than this guide gives you.
+2. **What it is, in its own words:** the official definition, quoted, then **in plain words**, and why it matters at work. Read these properly: they're the part you'll still remember in a year.
+3. **Then you do it**, on your own laptop. Each command is explained the same way: its official description first, then what it means for you.
 
 ## Your week
 
@@ -41,6 +41,8 @@ Next week you'll join the team and pick up your **first real task**.
 
 ## 1. VS Code
 
+📖 **Official docs:** [Getting started with VS Code](https://code.visualstudio.com/docs/getstarted/getting-started), and [the terminal in VS Code](https://code.visualstudio.com/docs/terminal/basics).
+
 > **In its own words:** *"Visual Studio Code is a code editor for any language."* ([VS Code docs](https://code.visualstudio.com/docs/getstarted/what-is-vscode))
 
 **In plain words:** it's the app where you'll write code, and type commands. It's free, and made by Microsoft. It has a **terminal** built in, so you can edit a file and run it in the same window.
@@ -53,11 +55,11 @@ This is the **terminal**. You type a command, press **Enter**, and the computer 
 
 Why type commands, when you could click? Commands are **fast**, they're **exact**, and you can **save them and run them again**, or let a machine run them for you. Servers don't have a mouse. Most of an engineer's tools work this way.
 
-📖 **Go deeper:** [Getting started with VS Code](https://code.visualstudio.com/docs/getstarted/getting-started), and [the terminal in VS Code](https://code.visualstudio.com/docs/terminal/basics).
-
 ---
 
 ## 2. A GitHub account
+
+📖 **Official docs:** [Getting started with GitHub](https://docs.github.com/en/get-started/start-your-journey).
 
 > **In its own words:** *"GitHub is a platform that supports your entire software development process, from planning work to deploying and operating software."* ([GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git))
 
@@ -73,11 +75,11 @@ Why type commands, when you could click? Commands are **fast**, they're **exact*
 
 **Then email your GitHub username to [admin.gradsfoundry@gmail.com](mailto:admin.gradsfoundry@gmail.com).** We'll give you access to your repo, and GitHub will email you an invitation (step 4). Carry on with step 3 while you wait.
 
-📖 **Go deeper:** [Getting started with GitHub](https://docs.github.com/en/get-started/start-your-journey).
-
 ---
 
 ## 3. Git
+
+📖 **Official docs:** [*Pro Git*](https://git-scm.com/book/en/v2), Git's official book, free online. Chapter 1 explains what Git is and why it works the way it does.
 
 > **In its own words:** *"Git is a version control system that tracks changes to files."* ([GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git)) And *"Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later."* ([Pro Git](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control))
 
@@ -106,11 +108,11 @@ git config --global user.email "your.email@gmail.com"
 ```
 You do this once per laptop. Git writes your name and email into every snapshot you save, so everyone can see who made each change.
 
-📖 **Go deeper:** [*Pro Git*](https://git-scm.com/book/en/v2), Git's official book, free online. Chapter 1 explains what Git is and why it works the way it does.
-
 ---
 
 ## 4. Your repo
+
+📖 **Official docs:** [About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories), and the [GitHub CLI manual](https://cli.github.com/manual/).
 
 > **In its own words:** a repository is *"a place where you can store your code, your files, and each file's revision history."* ([GitHub Docs](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories))
 
@@ -162,17 +164,17 @@ git clone https://github.com/gradsfoundry/demo.git
 cd demo
 code .
 ```
-- `git clone` downloads the repo onto your laptop, with its whole history.
-- `cd` moves into a folder.
-- `code .` opens this folder in VS Code.
+- `git clone`: *"Clone a repository into a new directory"*. It downloads the repo onto your laptop, with its whole history.
+- `cd`: *"Change the current working directory"*. It moves you into a folder.
+- `code .` opens this folder (`.` means "this folder") in VS Code.
 
 A new VS Code window opens with your repo: you'll see `README.md` and the `weeks` folder, with this guide inside. Open a terminal there too (**Terminal → New Terminal**) and keep working in this window.
-
-📖 **Go deeper:** [About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories), and the [GitHub CLI manual](https://cli.github.com/manual/).
 
 ---
 
 ## 5. Save a change: status, diff, add, commit
+
+📖 **Official docs:** [*Pro Git*: recording changes](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository), and [writing Markdown on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
 
 > **In its own words:** *"A commit, or "revision", is an individual change to a file (or set of files)."* ([GitHub glossary](https://docs.github.com/en/get-started/learning-about-github/github-glossary))
 
@@ -201,8 +203,8 @@ Untracked files:
 git add notes.md
 git commit -m "Start my week 1 notes"
 ```
-- `git add` picks which changes go into the snapshot.
-- `git commit` saves the snapshot, with a short message saying **what** you changed.
+- `git add`: *"Add file contents to the index"*. The **index** is Git's list of changes for your next snapshot, so `git add` picks which changes go in.
+- `git commit`: *"Record changes to the repository"*. It saves the snapshot, with a short message saying **what** you changed.
 
 **Change it, and see exactly what changed.** Add a new line at the end of `notes.md`, and save:
 ```
@@ -236,11 +238,11 @@ Newest first. Each line is a commit. The oldest one is ours: it's how your repo 
 
 **A good commit message** says what the change does, in a few words: "Add about me", "Fix the order total". Not "update", "changes" or "stuff". Your team reads these messages to understand the history.
 
-📖 **Go deeper:** [*Pro Git*: recording changes](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository), and [writing Markdown on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
-
 ---
 
 ## 6. Send it to GitHub: push
+
+📖 **Official docs:** [*Pro Git*: working with remotes](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes).
 
 > **In GitHub's words:** *"To push means to send your committed changes to a remote repository on GitHub.com."* and *"Pull refers to when you are fetching in changes and merging them."* ([GitHub glossary](https://docs.github.com/en/get-started/learning-about-github/github-glossary))
 
@@ -268,7 +270,7 @@ git status
 ```
 Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
 ```
-`git fetch` downloads what's new on GitHub, **without changing your files**. Now Git knows two versions:
+`git fetch`: *"Download objects and refs from another repository"*. In plain words: it downloads what's new on GitHub, **without changing your files**. Now Git knows two versions:
 - `main`: your branch, as it is on your laptop
 - `origin/main`: the same branch, as it is on GitHub (`origin` is *"the default name Git gives to the server you cloned from"*, here your repo on GitHub)
 
@@ -293,11 +295,11 @@ Look at `notes.md` in VS Code: the new line is there. `git pull` is **fetch, the
 
 Most days you'll just run `git pull`, especially before you start new work.
 
-📖 **Go deeper:** [*Pro Git*: working with remotes](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes).
-
 ---
 
 ## 7. Branch, pull request, merge
+
+📖 **Official docs:** [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), and [*Pro Git*: branches in a nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
 
 **What it is, and why:** on a team, many people change the same code every day. If everyone changed the main version directly, one person's half-finished work would break it for everyone else, and mistakes would go in without anyone noticing. So nobody changes it directly. You make your change on a **branch**, ask for it to be checked with a **pull request**, and only then **merge** it in. Every change gets a second pair of eyes (and, later in your journey, automatic tests) before it reaches everyone.
 
@@ -312,7 +314,7 @@ In GitHub's words ([glossary](https://docs.github.com/en/get-started/learning-ab
 ```
 git checkout -b add-about-me
 ```
-`git checkout -b` makes a new branch and moves you onto it.
+`git checkout`: *"Switch branches or restore working tree files"*. With `-b`, it makes a new branch and switches you onto it.
 
 Create a file `about-me.md` with a few lines about you: where you studied, what you'd like to build. Save it. Then:
 ```
@@ -347,17 +349,19 @@ That's the whole loop that engineers use every day: **branch → change → comm
 
 Today you opened and merged your own pull request, so nobody else looked at it. At work, a teammate **reviews** it first: reads the changes, asks questions, suggests fixes. You'll do that with your team from week 5.
 
-📖 **Go deeper:** [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), and [*Pro Git*: branches in a nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
-
 ---
 
 ## 8. Docker
+
+📖 **Official docs:** [What is a container?](https://docs.docker.com/learn/content/what-is-a-container/), from Docker's own guide (it covers images too), and the [Docker Desktop docs](https://docs.docker.com/desktop/).
 
 ### What Docker is, and why teams use it
 
 An app needs more than its own code to run: the right version of the language, the right libraries, the right settings. On your laptop they're one way, on a teammate's another, on the server another again. That's why "it works on my machine" is such a common problem.
 
-**Docker** solves this. It packs an app together with everything it needs into an **image**, and runs it as a **container**. The same image runs the same way on your laptop, a teammate's, a test server or the cloud. Teams use Docker to build, share and run their services.
+> **In Docker's words:** *"A container is a standard unit of software that packages up code and all its dependencies so the application runs quickly and reliably from one computing environment to another."* ([docker.com](https://www.docker.com/resources/what-container/))
+
+**In plain words:** Docker solves this. It packs an app together with everything it needs, and runs it as a **container**. The same container runs the same way on your laptop, a teammate's, a test server or the cloud. Teams use Docker to build, share and run their services.
 
 ### Why we're using it this week
 
@@ -370,7 +374,7 @@ You'll use Docker for its main job, packaging your own service, in week 3.
 > **In its own words:** *"Docker Desktop is a one-click-install application for your Mac, Linux, or Windows environment that lets you build, share, and run containerized applications and microservices."* ([Docker Docs](https://docs.docker.com/desktop/))
 
 **In plain words:** it's the Docker app for Windows. It does two things:
-- it runs the **Docker engine** in the background: the part that actually downloads images and runs containers;
+- it runs the **Docker Engine** in the background: *"an open source containerization technology for building and containerizing your applications"* ([Docker Docs](https://docs.docker.com/engine/)). It's the part that actually downloads images and runs containers;
 - it gives you a **window** where you can see your containers and images, and stop or delete them with a click.
 
 You'll mostly use Docker with `docker` commands in the terminal. Those commands talk to the engine inside Docker Desktop, so **Docker Desktop must be running** whenever you use them.
@@ -408,7 +412,7 @@ docker run hello-world
 Hello from Docker!
 This message shows that your installation appears to be working correctly.
 ```
-Docker downloaded a small **image**, started a **container** from it, the container printed this message, and then it stopped.
+`docker run`: *"Create and run a new container from an image"*. So Docker downloaded a small **image**, started a **container** from it, the container printed this message, and then it stopped.
 
 Two words to remember:
 In Docker's words ([What is a container?](https://docs.docker.com/learn/content/what-is-a-container/)):
@@ -420,15 +424,15 @@ In plain words: an image is like an app you download; a container is that app, o
 ```
 docker ps -a
 ```
-`docker ps -a` lists your containers, including stopped ones.
+`docker ps`: *"List containers"*. With `-a` (*all*), it lists stopped ones too.
 
 **Now look in Docker Desktop → Containers.** The same hello-world container is there, **Exited**, with a name Docker made up. The terminal and the window are two ways to look at the same thing. Click it and open **Logs**: it's the message it printed. Then delete it with 🗑.
-
-📖 **Go deeper:** [What is a container?](https://docs.docker.com/learn/content/what-is-a-container/), from Docker's own guide (it covers images too), and the [Docker Desktop docs](https://docs.docker.com/desktop/).
 
 ---
 
 ## 9. Linux, inside an Ubuntu container
+
+📖 **Official docs:** [The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners), Ubuntu's official tutorial. It covers these commands and many more.
 
 > **In Ubuntu's words:** *"The Linux command line is a text interface to your computer."* ([Ubuntu tutorial](https://ubuntu.com/tutorials/command-line-for-beginners))
 
@@ -455,16 +459,16 @@ The prompt has changed: you're in **Linux** now. Your repo folder is shared into
 pwd
 ls
 ```
-- `pwd` (**p**rint **w**orking **d**irectory): where am I? Here, `/work`.
-- `ls` (**l**i**s**t): what's in this folder?
+- `pwd`: *"print name of current/working directory"*. Where am I? Here, `/work`.
+- `ls`: *"list directory contents"*. What's in this folder?
 
 ```bash
 mkdir practice
 cd practice
 cd ..
 ```
-- `mkdir` (**m**a**k**e **dir**ectory) makes a folder. *Directory* is Linux's word for a folder.
-- `cd` (**c**hange **d**irectory) moves into a folder. `cd ..` goes back up one level.
+- `mkdir`: *"make directories"*. It makes a folder. *Directory* is Linux's word for a folder.
+- `cd`: *"Change the current working directory"*. It moves into a folder. `cd ..` goes back up one level.
 
 Run `pwd` after each `cd` to see where you are. Getting lost is normal at first; `pwd` always tells you.
 
@@ -475,8 +479,8 @@ cd practice
 echo "learn Linux" > todo.txt
 cat todo.txt
 ```
-- `echo "text" > file` writes text into a file. (`>` **replaces** what's there; `>>` adds to the end.)
-- `cat file` shows what's in a file.
+- `echo`: *"display a line of text"*. With `> file`, the text goes into the file instead of the screen. (`>` **replaces** what's there; `>>` adds to the end.)
+- `cat`: *"concatenate files and print on the standard output"*. In plain words: it shows what's in a file. (The *standard output* is your screen.)
 
 Look in VS Code: `practice/todo.txt` is there.
 
@@ -485,9 +489,9 @@ cp todo.txt backup.txt
 mv backup.txt old-todo.txt
 rm old-todo.txt
 ```
-- `cp` copies a file.
-- `mv` moves a file, or renames it (to Linux, they're the same thing).
-- `rm` deletes a file. **There's no recycle bin**: deleted is gone.
+- `cp`: *"copy files and directories"*.
+- `mv`: *"move (rename) files"*. To Linux, moving and renaming are the same thing.
+- `rm`: *"remove files or directories"*. **There's no recycle bin**: deleted is gone.
 
 ### Search a log: grep, the pipe, tail
 
@@ -503,7 +507,7 @@ ERROR database timeout
 INFO order 1003 placed
 ```
 
-**`grep` shows only the lines that contain a word.** In its own words: *"grep prints lines that contain a match for one or more patterns."* ([GNU grep](https://www.gnu.org/software/grep/manual/grep.html))
+**`grep`: *"print lines that match patterns"*.** In plain words: it shows only the lines that contain a word.
 ```bash
 grep ERROR app.log
 ```
@@ -513,7 +517,7 @@ ERROR database timeout
 ```
 Two lines, out of six. In a log of 10,000 lines, that's the difference between minutes and seconds.
 
-**The pipe `|` sends one command's output into the next.** `wc -l` counts lines, so together they answer "how many errors?":
+**The pipe `|` sends one command's output into the next.** `wc`: *"print newline, word, and byte counts for each file"*; with `-l` it counts just the lines (each line ends in a newline), so together they answer "how many errors?":
 ```bash
 grep ERROR app.log | wc -l
 ```
@@ -522,7 +526,7 @@ grep ERROR app.log | wc -l
 ```
 Small commands, joined with `|`, to answer a real question: that's how engineers use the terminal.
 
-**`tail -f` watches a log as it grows.** New lines go at the bottom of a log, so `tail` shows the end of a file:
+**`tail`: *"output the last part of files"*.** New lines go at the bottom of a log, so the end is the newest part. With `-f` (*follow*), it keeps watching the file as it grows:
 ```bash
 tail -f app.log
 ```
@@ -541,11 +545,11 @@ exit
 ```
 You're back on Windows. In Docker Desktop → **Containers**, your Ubuntu container has gone (that's `--rm`), but your `practice` folder is still in VS Code, because it was in your shared repo folder. **Anything outside `/work` is gone with the container.** That's how containers are meant to work: throw them away, and keep your files.
 
-📖 **Go deeper:** [The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners), Ubuntu's official tutorial. It covers these commands and many more.
-
 ---
 
 ## 10. Bash scripts
+
+📖 **Official docs:** the [GNU Bash manual](https://www.gnu.org/software/bash/manual/bash.html), the official reference. It's long: use it to look things up, not to read from start to end.
 
 > **In its own words:** *"Bash is the shell, or command language interpreter, for the GNU operating system."* and *"A shell script is a text file containing shell commands."* ([Bash manual](https://www.gnu.org/software/bash/manual/bash.html))
 
@@ -661,40 +665,44 @@ git checkout main
 git pull
 ```
 
-📖 **Go deeper:** the [GNU Bash manual](https://www.gnu.org/software/bash/manual/bash.html), the official reference. It's long: use it to look things up, not to read from start to end.
-
 ---
 
 ## Your commands this week
 
-| Command | What it does |
-|---|---|
-| **Git** | |
-| `git clone URL` | download a repo to your laptop |
-| `git status` | what has changed? |
-| `git diff` | exactly which lines changed? |
-| `git add FILE` | pick a change for the next commit |
-| `git commit -m "message"` | save a snapshot, with a message |
-| `git log --oneline` | the history, newest first |
-| `git push` | send your commits to GitHub |
-| `git fetch`, then `git diff main origin/main` | see what's new on GitHub, before you take it |
-| `git pull` | get the latest from GitHub |
-| `git checkout -b NAME` | make a new branch, and move onto it |
-| `git checkout main` | go back to `main` |
-| **Docker** | |
-| `docker run hello-world` | check Docker works |
-| `docker run -it --rm -v "${PWD}:/work" -w /work ubuntu` | start an Ubuntu container, with this folder shared as `/work` |
-| `docker ps -a` | list your containers |
-| **Linux** | |
-| `pwd`, `ls`, `cd folder`, `cd ..` | where am I, what's here, move around |
-| `mkdir folder` | make a folder |
-| `echo "text" > file`, `cat file` | write a file, show a file |
-| `cp`, `mv`, `rm` | copy, move or rename, delete |
-| `grep WORD file` | show only the lines containing WORD |
-| `command \| wc -l` | count the lines a command prints |
-| `tail -f file` | watch a log as it grows (**Ctrl+C** to stop) |
-| `bash script.sh` | run a script |
-| `exit` | leave the container |
+The middle column is each command's official description, linked to its documentation.
+
+| Command | Official description | In plain words |
+|---|---|---|
+| **Git** |  |  |
+| `git clone URL` | [Clone a repository into a new directory](https://git-scm.com/docs/git-clone) | download a repo to your laptop |
+| `git status` | [Show the working tree status](https://git-scm.com/docs/git-status) | what has changed? |
+| `git diff` | [Show changes between commits, commit and working tree, etc](https://git-scm.com/docs/git-diff) | exactly which lines changed? |
+| `git add FILE` | [Add file contents to the index](https://git-scm.com/docs/git-add) | pick a change for the next commit |
+| `git commit -m "message"` | [Record changes to the repository](https://git-scm.com/docs/git-commit) | save a snapshot, with a message |
+| `git log --oneline` | [Show commit logs](https://git-scm.com/docs/git-log) | the history, newest first |
+| `git push` | [Update remote refs along with associated objects](https://git-scm.com/docs/git-push) | send your commits to GitHub |
+| `git fetch` | [Download objects and refs from another repository](https://git-scm.com/docs/git-fetch) | see what's new on GitHub, without changing your files |
+| `git pull` | [Fetch from and integrate with another repository or a local branch](https://git-scm.com/docs/git-pull) | get the latest from GitHub |
+| `git checkout -b NAME` | [Switch branches or restore working tree files](https://git-scm.com/docs/git-checkout) | make a new branch, and switch to it |
+| `gh auth login` | [Authenticate with a GitHub host](https://cli.github.com/manual/gh_auth_login) | sign in to GitHub from the terminal |
+| **Docker** |  |  |
+| `docker run` | [Create and run a new container from an image](https://docs.docker.com/reference/cli/docker/container/run/) | start a container (`-it --rm -v "${PWD}:/work" -w /work ubuntu` for this week's Ubuntu) |
+| `docker ps -a` | [List containers](https://docs.docker.com/reference/cli/docker/container/ls/) | list your containers, stopped ones too |
+| **Linux** |  |  |
+| `pwd` | [print name of current/working directory](https://manpages.ubuntu.com/manpages/noble/man1/pwd.1.html) | where am I? |
+| `ls` | [list directory contents](https://manpages.ubuntu.com/manpages/noble/man1/ls.1.html) | what's here? |
+| `cd folder`, `cd ..` | [Change the current working directory](https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html) | move into a folder, or up one |
+| `mkdir folder` | [make directories](https://manpages.ubuntu.com/manpages/noble/man1/mkdir.1.html) | make a folder |
+| `echo "text" > file` | [display a line of text](https://manpages.ubuntu.com/manpages/noble/man1/echo.1.html) | write text into a file |
+| `cat file` | [concatenate files and print on the standard output](https://manpages.ubuntu.com/manpages/noble/man1/cat.1.html) | show a file |
+| `cp` | [copy files and directories](https://manpages.ubuntu.com/manpages/noble/man1/cp.1.html) | copy |
+| `mv` | [move (rename) files](https://manpages.ubuntu.com/manpages/noble/man1/mv.1.html) | move or rename |
+| `rm` | [remove files or directories](https://manpages.ubuntu.com/manpages/noble/man1/rm.1.html) | delete (no recycle bin!) |
+| `grep WORD file` | [print lines that match patterns](https://manpages.ubuntu.com/manpages/noble/man1/grep.1.html) | show only the lines containing WORD |
+| `command \| wc -l` | [print newline, word, and byte counts for each file](https://manpages.ubuntu.com/manpages/noble/man1/wc.1.html) | count the lines a command prints |
+| `tail -f file` | [output the last part of files](https://manpages.ubuntu.com/manpages/noble/man1/tail.1.html) | watch a log as it grows (**Ctrl+C** to stop) |
+| `bash script.sh` | [Bash manual](https://www.gnu.org/software/bash/manual/bash.html) | run a script |
+| `exit` |  | leave the container |
 
 ## Done?
 
