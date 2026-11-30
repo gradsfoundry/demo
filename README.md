@@ -39,18 +39,16 @@ AI can hand you a function. It can't own the whole system, or the outcome. That'
 
 ## Your journey
 
-This is a series of weeks, each one a step closer to being ready for industry. You'll work on **one system** the whole way through, the software behind an online store, and each week adds something new to it:
+This is a series of **8 weeks**, each one a step closer to being ready for industry. You'll work on **one system** the whole way through, the software behind an online store, and each week adds something new to it:
 
 | Weeks | What you'll do |
 |---|---|
 | **1** | **Get ready:** VS Code, Git, Linux, the terminal and bash 👈 *you are here* |
-| 2–5 | Build the store's services in Python: a health check first, then orders and payments, with a database |
-| 6–8 | Check every change automatically with GitHub Actions, package the services with Docker, and store the images |
-| 9 | Add customer sign-in, with Keycloak |
-| 10–11 | Put it live on AWS, behind a load balancer |
-| 12 | Logs, monitoring and a live dashboard |
-| 13 | One more open-source challenge |
-| 14 | Launch day |
+| 2–3 | Build the store's services in Python: a health check first, then orders and payments, with a database |
+| 4–5 | Check every change automatically with GitHub Actions, package the services with Docker, and store the images |
+| 6 | Add customer sign-in, with Keycloak |
+| 7 | Put it live on AWS, behind a load balancer |
+| 8 | Logs, monitoring and a live dashboard, then launch day |
 
 By the end you'll have built, shipped and run a real system, and you'll be able to explain every part of it. That's what you'll show employers.
 
