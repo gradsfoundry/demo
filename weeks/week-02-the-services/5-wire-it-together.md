@@ -177,7 +177,7 @@ If you can explain these six steps, you understand the system.
 
 ## 16. The week's incident
 
-> **From:** Gokul
+> **From:** Arun
 >
 > Hey Demo, nobody can place an order any more! Every order fails. I only changed a setting in payments… 😬
 

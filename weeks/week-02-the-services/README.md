@@ -15,7 +15,7 @@
 | | |
 |---|---|
 | **Kavya** | Team lead. Sets your task each week. |
-| **Gokul** | Your teammate. Works on the same services as you. |
+| **Arun** | Your teammate. Works on the same services as you. |
 | **You** | Engineer on the Cloud Native Platform team, working on orders and payments. |
 
 ## This week's task
