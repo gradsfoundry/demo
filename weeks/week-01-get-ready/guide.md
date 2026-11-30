@@ -674,6 +674,8 @@ git pull
 
 ## Done?
 
-When everything in **By the end of this week** is ticked, your repo has your commits, your notes, `about-me.md`, your three scripts, and two merged pull requests. Email [admin.gradsfoundry@gmail.com](mailto:admin.gradsfoundry@gmail.com) to say you're done.
+When everything in **By the end of this week** is ticked, your repo has your commits, your notes, `about-me.md`, your three scripts, and two merged pull requests.
+
+**There's nothing to send us.** Your repo is checked automatically every time you push, so as soon as it's all there, week 1 is done.
 
 **Next week you'll join the team and get your first real task.** 🎉
