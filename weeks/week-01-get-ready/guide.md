@@ -41,7 +41,9 @@ Next week you'll join the team and pick up your **first real task**.
 
 ## 1. VS Code
 
-**What it is:** VS Code is a code editor: the app where you'll write code, and type commands, all day. It's free, it's made by Microsoft, and it's the editor most engineers use. It has a **terminal** built in, so you can edit a file and run it in the same window.
+> **In its own words:** *"Visual Studio Code is a code editor for any language."* ([VS Code docs](https://code.visualstudio.com/docs/getstarted/what-is-vscode))
+
+**In plain words:** it's the app where you'll write code, and type commands. It's free, and made by Microsoft. It has a **terminal** built in, so you can edit a file and run it in the same window.
 
 **Install it:** [code.visualstudio.com](https://code.visualstudio.com/). The default options are fine.
 
@@ -57,7 +59,9 @@ Why type commands, when you could click? Commands are **fast**, they're **exact*
 
 ## 2. A GitHub account
 
-**What it is:** GitHub is a website where code is kept and shared online. Teams use it to work on the same code together: to see each other's changes, discuss them, and agree on what goes in. Almost every company uses GitHub, or something just like it (GitLab, Bitbucket). It's also where engineers show their work: an employer looking at your GitHub sees what you've actually built.
+> **In its own words:** *"GitHub is a platform that supports your entire software development process, from planning work to deploying and operating software."* ([GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git))
+
+**In plain words:** GitHub keeps your code online, so a team can work on it together: see each other's changes, discuss them, and agree on what goes in. Many companies use GitHub, or a similar platform such as GitLab or Bitbucket. Anyone you share your GitHub link with can see what you've built.
 
 **You're reading this guide on GitHub right now**, in a repo we made for you. To work in it, you need your own GitHub account.
 
@@ -75,12 +79,14 @@ Why type commands, when you could click? Commands are **fast**, they're **exact*
 
 ## 3. Git
 
-**What it is:** Git is a tool that keeps the **history** of your code. Every time you save a snapshot, Git remembers exactly what changed, who changed it, when, and why. So you can:
+> **In its own words:** *"Git is a version control system that tracks changes to files."* ([GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git)) And *"Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later."* ([Pro Git](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control))
+
+**In plain words:** Git keeps the **history** of your code. Every time you save a snapshot, Git remembers what changed, who changed it, when, and (from your message) why. So you can:
 - see how your code got to where it is,
 - go back to any earlier version, if something breaks,
 - work on the same code as other people, without overwriting each other.
 
-**Git and GitHub are different things.** Git runs on your laptop, and keeps the history. GitHub is a website that keeps a copy of that history online, so your team can share it. You'll use both, all the time.
+**Git and GitHub are different things.** Git is a program that runs on your laptop, and keeps the history. GitHub *"builds on Git by hosting your Git projects, called repositories, in the cloud"*, so your team can share them. You'll use both, all the time.
 
 **Install it:** [git-scm.com/downloads](https://git-scm.com/downloads). The default options are fine.
 
@@ -106,7 +112,9 @@ You do this once per laptop. Git writes your name and email into every snapshot 
 
 ## 4. Your repo
 
-**What it is:** a **repo** (repository) is a project folder whose history Git keeps. At work, each project or service usually has its own repo. There are two copies: one on GitHub, which the whole team shares, and one on your laptop, where you actually work. You make changes on your laptop, then send them to GitHub; you'll see how in steps 5 and 6.
+> **In its own words:** a repository is *"a place where you can store your code, your files, and each file's revision history."* ([GitHub Docs](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories))
+
+**In plain words:** a **repo** is a project folder, with its whole history. At work, each project or service usually has its own repo. There are two copies: the one on GitHub, which the whole team shares, and a **clone** on your laptop, where you actually work. You make changes on your laptop, then send them to GitHub; you'll see how in steps 5 and 6.
 
 Yours has been made for you:
 
@@ -166,7 +174,9 @@ A new VS Code window opens with your repo: you'll see `README.md` and the `weeks
 
 ## 5. Save a change: status, diff, add, commit
 
-**What it is:** a **commit** is a snapshot of your work, saved in the history with a short message. Saving a file in VS Code only changes the file; it doesn't go into the history until you commit it. That's on purpose: you decide **which** changes go into each snapshot, and you describe them, so the history makes sense to the next person who reads it (often you, months later).
+> **In its own words:** *"A commit, or "revision", is an individual change to a file (or set of files)."* ([GitHub glossary](https://docs.github.com/en/get-started/learning-about-github/github-glossary))
+
+**In plain words:** a **commit** is a snapshot of your work, saved in the history with a short message. Saving a file in VS Code only changes the file; it doesn't go into the history until you commit it. That's on purpose: you decide **which** changes go into each snapshot, and you describe them, so the history makes sense to the next person who reads it (often you, months later).
 
 This is what you'll do many times a day: **change → add → commit**. Two commands help you along the way: `git status` (what has changed?) and `git diff` (exactly which lines?).
 
@@ -174,7 +184,7 @@ This is what you'll do many times a day: **change → add → commit**. Two comm
 ```
 # My notes for week 1
 ```
-`.md` files are **Markdown**: plain text with a little formatting. A line starting with `#` is a heading. Almost every project's README is written this way.
+`.md` files are **Markdown**: *"an easy-to-read, easy-to-write language for formatting plain text"* ([GitHub Docs](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/about-writing-and-formatting-on-github)). A line starting with `#` is a heading. Your repo's `README.md` is written in Markdown too.
 
 **See what changed:**
 ```
@@ -232,7 +242,9 @@ Newest first. Each line is a commit. The oldest one is ours: it's how your repo 
 
 ## 6. Send it to GitHub: push
 
-**What it is:** your commits are only on your laptop so far. If your laptop broke today, they'd be gone, and nobody else can see them. **Pushing** sends your commits to GitHub; **pulling** brings other people's commits down to you. That's how a team stays in step: everyone pushes their work to the shared copy on GitHub, and pulls everyone else's.
+> **In GitHub's words:** *"To push means to send your committed changes to a remote repository on GitHub.com."* and *"Pull refers to when you are fetching in changes and merging them."* ([GitHub glossary](https://docs.github.com/en/get-started/learning-about-github/github-glossary))
+
+**In plain words:** your commits are only on your laptop so far. If your laptop broke today, they'd be gone, and nobody else can see them. **Pushing** sends your commits to GitHub; **pulling** brings other people's commits down to you. That's how a team stays in step: everyone pushes their work to the shared copy on GitHub, and pulls everyone else's.
 
 Send yours to GitHub:
 ```
@@ -258,7 +270,7 @@ Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
 ```
 `git fetch` downloads what's new on GitHub, **without changing your files**. Now Git knows two versions:
 - `main`: your branch, as it is on your laptop
-- `origin/main`: the same branch, as it is on GitHub (`origin` is Git's name for your repo on GitHub)
+- `origin/main`: the same branch, as it is on GitHub (`origin` is *"the default name Git gives to the server you cloned from"*, here your repo on GitHub)
 
 **See what's coming, before you take it:**
 ```
@@ -289,10 +301,11 @@ Most days you'll just run `git pull`, especially before you start new work.
 
 **What it is, and why:** on a team, many people change the same code every day. If everyone changed the main version directly, one person's half-finished work would break it for everyone else, and mistakes would go in without anyone noticing. So nobody changes it directly. You make your change on a **branch**, ask for it to be checked with a **pull request**, and only then **merge** it in. Every change gets a second pair of eyes (and, later in your journey, automatic tests) before it reaches everyone.
 
-- **`main`** is the main version of your code.
-- A **branch** is your own copy to work on, without touching `main`.
-- A **pull request** (PR) says: "here's my change, please look at it and add it to `main`".
-- **Merge** adds the branch's changes into `main`.
+In GitHub's words ([glossary](https://docs.github.com/en/get-started/learning-about-github/github-glossary), [about pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)):
+- **`main`**: *"The default development branch."*
+- **Branch**: *"A branch is a parallel version of a repository."* Your own copy to work on, without touching `main`.
+- **Pull request** (PR): *"Pull requests are proposals to merge code changes into a project."* It says: "here's my change, please look at it and add it to `main`".
+- **Merge**: *"Merging takes the changes from one branch … and applies them into another."*
 
 ### Make a branch and a change
 
@@ -344,7 +357,7 @@ Today you opened and merged your own pull request, so nobody else looked at it. 
 
 An app needs more than its own code to run: the right version of the language, the right libraries, the right settings. On your laptop they're one way, on a teammate's another, on the server another again. That's why "it works on my machine" is such a common problem.
 
-**Docker** packs an app together with everything it needs into an **image**. That image runs the same way everywhere: your laptop, a teammate's, a test server, the cloud. Teams use Docker to **build, ship and run** their services.
+**Docker** solves this. It packs an app together with everything it needs into an **image**, and runs it as a **container**. The same image runs the same way on your laptop, a teammate's, a test server or the cloud. Teams use Docker to build, share and run their services.
 
 ### Why we're using it this week
 
@@ -354,7 +367,9 @@ You'll use Docker for its main job, packaging your own service, in week 3.
 
 ### Docker Desktop
 
-**Docker Desktop** is the Docker app for Windows. It does two things:
+> **In its own words:** *"Docker Desktop is a one-click-install application for your Mac, Linux, or Windows environment that lets you build, share, and run containerized applications and microservices."* ([Docker Docs](https://docs.docker.com/desktop/))
+
+**In plain words:** it's the Docker app for Windows. It does two things:
 - it runs the **Docker engine** in the background: the part that actually downloads images and runs containers;
 - it gives you a **window** where you can see your containers and images, and stop or delete them with a click.
 
@@ -396,8 +411,11 @@ This message shows that your installation appears to be working correctly.
 Docker downloaded a small **image**, started a **container** from it, the container printed this message, and then it stopped.
 
 Two words to remember:
-- An **image** is a ready-to-run package, like an app you download. It doesn't change.
-- A **container** is an image that's running, like an app you've opened. You can start many from one image, and throw them away when you're done.
+In Docker's words ([What is a container?](https://docs.docker.com/learn/content/what-is-a-container/)):
+- **Image**: *"An image is a package of everything a container needs to start: the operating system files, the language runtime, the app's dependencies and code, and settings such as which command to run."*
+- **Container**: *"A container is an ordinary process on your computer, such as a Node.js server, that runs in isolation."*
+
+In plain words: an image is like an app you download; a container is that app, opened and running. You can start many containers from one image, and throw them away when you're done.
 
 ```
 docker ps -a
@@ -406,19 +424,23 @@ docker ps -a
 
 **Now look in Docker Desktop → Containers.** The same hello-world container is there, **Exited**, with a name Docker made up. The terminal and the window are two ways to look at the same thing. Click it and open **Logs**: it's the message it printed. Then delete it with 🗑.
 
-📖 **Go deeper:** [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) and [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/), from Docker's own guide. Also the [Docker Desktop docs](https://docs.docker.com/desktop/).
+📖 **Go deeper:** [What is a container?](https://docs.docker.com/learn/content/what-is-a-container/), from Docker's own guide (it covers images too), and the [Docker Desktop docs](https://docs.docker.com/desktop/).
 
 ---
 
 ## 9. Linux, inside an Ubuntu container
 
-**What it is, and why:** Linux is an operating system, like Windows. Most servers that run real software use **Linux**: websites, apps, the cloud, and almost every container. When something goes wrong on a server, there's no desktop to click around in: an engineer opens a terminal there and types commands to look around, read the logs, and fix it.
+> **In Ubuntu's words:** *"The Linux command line is a text interface to your computer."* ([Ubuntu tutorial](https://ubuntu.com/tutorials/command-line-for-beginners))
+
+**In plain words:** Linux is an operating system, like Windows. It runs a large share of the world's servers and the cloud, and the containers you'll use on this journey run Linux. When something goes wrong on a server, there's no desktop to click around in: an engineer opens a terminal there and types commands to look around, read the logs, and fix it.
 
 You don't need hundreds of commands. A dozen cover most days, and that's all this step teaches.
 
 ### Start Ubuntu
 
-**Ubuntu** is one of the most popular kinds of Linux. In the VS Code terminal, inside your repo folder:
+**Ubuntu** is a Linux distribution: a complete Linux system, ready to use. In its own words: *"The open source software platform that runs everywhere from the smartphone, the tablet and the PC to the server and the cloud."* ([ubuntu.com](https://ubuntu.com/about))
+
+In the VS Code terminal, inside your repo folder:
 ```
 docker run -it --rm -v "${PWD}:/work" -w /work ubuntu
 ```
@@ -481,7 +503,7 @@ ERROR database timeout
 INFO order 1003 placed
 ```
 
-**`grep` shows only the lines that contain a word:**
+**`grep` shows only the lines that contain a word.** In its own words: *"grep prints lines that contain a match for one or more patterns."* ([GNU grep](https://www.gnu.org/software/grep/manual/grep.html))
 ```bash
 grep ERROR app.log
 ```
@@ -525,7 +547,9 @@ You're back on Windows. In Docker Desktop → **Containers**, your Ubuntu contai
 
 ## 10. Bash scripts
 
-**What it is, and why:** **bash** is the program that reads the commands you type in the Linux terminal, and runs them. A **bash script** is a list of those commands, saved in a file. Instead of typing the same commands again and again, you run the script, and it:
+> **In its own words:** *"Bash is the shell, or command language interpreter, for the GNU operating system."* and *"A shell script is a text file containing shell commands."* ([Bash manual](https://www.gnu.org/software/bash/manual/bash.html))
+
+**In plain words:** **bash** is the program that reads the commands you type in the Linux terminal, and runs them. (That kind of program is called a **shell**.) A **bash script** is a list of those commands, saved in a file. Instead of typing the same commands again and again, you run the script, and it:
 - does it **the same way every time**,
 - can be **shared** with your team, in Git,
 - can be run **by machines**. Servers and build systems run scripts all day: to set things up, test them, and ship them.

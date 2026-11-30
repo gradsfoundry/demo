@@ -4,7 +4,7 @@
 >
 > Maybe you've started to wonder if you're good enough. **You are.** What's missing isn't talent. It's experience: the kind most people only get once they're already inside a company. So that's what we're going to give you.
 
-Every interview asks the same question: ***"Tell me about something you've built."*** In a few weeks you'll have a real answer, and you'll be able to show it.
+One question comes up in almost every interview: ***"Tell me about something you've built."*** In a few weeks you'll have a real answer, and you'll be able to show it.
 
 Soon you'll be joining the **Cloud Native Platform team**, building and running the software behind an online store, the way a real team does. It's **hands-on** from the first day: real tasks, real tools, things that break, and you fixing them.
 
