@@ -6,7 +6,7 @@
 
 Every interview asks the same question: ***"Tell me about something you've built."*** In a few weeks you'll have a real answer, and you'll be able to show it.
 
-Soon you'll be working as a **Graduate Engineer**, building and running the software behind an online store, the way a real team does. It's **hands-on** from the first day: real tasks, real tools, things that break, and you fixing them.
+Soon you'll be joining the **Cloud Native Platform team**, building and running the software behind an online store, the way a real team does. It's **hands-on** from the first day: real tasks, real tools, things that break, and you fixing them.
 
 **This repo is yours.** Your guide for every week is here, and everything you build goes here too: your code, your commits, your pull requests. It's public, so you can share the link with anyone, but only you can change it. By the end, it's the proof of what you can do.
 
