@@ -49,6 +49,7 @@ This is a series of **6 weeks**, each one a step closer to being ready for indus
 | 4 | Add customer sign-in, with Keycloak |
 | 5 | Put it live on AWS, behind a load balancer |
 | 6 | Logs, monitoring and a live dashboard, then launch day |
+| ⭐ Bonus | **If you're interested, try this:** orders and payments trust each other with a shared secret, a password that never changes. See how to replace it with short-lived identities, so there's no secret to leak (SPIFFE/SPIRE) |
 
 By the end you'll have built, shipped and run a real system, and you'll be able to explain every part of it. That's what you'll show employers.
 
