@@ -8,17 +8,15 @@
 
 ## 9. Linux, inside an Ubuntu container
 
-📖 **Official docs:** [The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners), Ubuntu's official tutorial. It covers these commands and many more.
+📖 **Official docs:** [The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners).
 
-> **In Ubuntu's words:** *"The Linux command line is a text interface to your computer."* ([Ubuntu tutorial](https://ubuntu.com/tutorials/command-line-for-beginners))
+**What it is:** *"The Linux command line is a text interface to your computer."* ([Ubuntu tutorial](https://ubuntu.com/tutorials/command-line-for-beginners))
 
-**In plain words:** Linux is an operating system, like Windows. It runs a large share of the world's servers and the cloud, and the containers you'll use on this journey run Linux. When something goes wrong on a server, there's no desktop to click around in: an engineer opens a terminal there and types commands to look around, read the logs, and fix it.
-
-You don't need hundreds of commands. A dozen cover most days, plus enough vim to edit a file. That's all this step teaches.
+**Simply:** Linux is an operating system, like Windows, and it runs much of the world's servers, the cloud, and your containers. A server has no desktop to click around, so engineers type commands to look around, read logs and fix things.
 
 ### Start Ubuntu
 
-**Ubuntu** is a Linux distribution: a complete Linux system, ready to use. In its own words: *"The open source software platform that runs everywhere from the smartphone, the tablet and the PC to the server and the cloud."* ([ubuntu.com](https://ubuntu.com/about))
+**Ubuntu** is a Linux *distribution*: a complete Linux system, ready to use.
 
 In the VS Code terminal, inside your repo folder:
 ```
@@ -58,7 +56,7 @@ echo "learn Linux" > todo.txt
 cat todo.txt
 ```
 - `echo`: *"display a line of text"*. With `> file`, the text goes into the file instead of the screen. (`>` **replaces** what's there; `>>` adds to the end.)
-- `cat`: *"concatenate files and print on the standard output"*. In plain words: it shows what's in a file. (The *standard output* is your screen.)
+- `cat`: *"concatenate files and print on the standard output"*. Simply: it shows what's in a file. (The *standard output* is your screen.)
 
 Look in VS Code: `practice/todo.txt` is there.
 
@@ -75,9 +73,9 @@ rm old-todo.txt
 
 📖 **Official docs:** [vim.org](https://www.vim.org/), and Vim's own tutorial: type `vimtutor` once vim is installed.
 
-> **In its own words:** *"Vim is a highly configurable text editor built to make creating and changing any kind of text very efficient. It is included as "vi" with most UNIX systems"* ([vim.org](https://www.vim.org/))
+**What it is:** *"Vim is a highly configurable text editor built to make creating and changing any kind of text very efficient."* ([vim.org](https://www.vim.org/))
 
-**In plain words:** on a server there's no VS Code, only a terminal, and vim (or the older **vi**) is the editor you'll usually find there. Git sometimes opens it too, for example to ask for a message when it merges. You don't need to master it: you need to open a file, change it, save, and get out.
+**Simply:** a server has no VS Code, so you edit files in the terminal with vim. Git sometimes opens it too. You only need to open a file, edit, save and quit.
 
 This Ubuntu container is kept small, so it has no editor. Install vim first:
 ```bash
@@ -125,7 +123,7 @@ ERROR database timeout
 INFO order 1003 placed
 ```
 
-**`grep`: *"print lines that match patterns"*.** In plain words: it shows only the lines that contain a word.
+**`grep`: *"print lines that match patterns"*.** Simply: it shows only the lines that contain a word.
 ```bash
 grep ERROR app.log
 ```

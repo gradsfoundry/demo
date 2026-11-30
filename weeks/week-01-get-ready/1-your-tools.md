@@ -10,9 +10,9 @@
 
 📖 **Official docs:** [Getting started with VS Code](https://code.visualstudio.com/docs/getstarted/getting-started), and [the terminal in VS Code](https://code.visualstudio.com/docs/terminal/basics).
 
-> **In its own words:** *"Visual Studio Code is a code editor for any language."* ([VS Code docs](https://code.visualstudio.com/docs/getstarted/what-is-vscode))
+**What it is:** *"Visual Studio Code is a code editor for any language."* ([VS Code docs](https://code.visualstudio.com/docs/getstarted/what-is-vscode))
 
-**In plain words:** it's the app where you'll write code, and type commands. It's free, and made by Microsoft. It has a **terminal** built in, so you can edit a file and run it in the same window.
+**Simply:** the free app where you'll write code, and run commands in its built-in **terminal**.
 
 **Install it:** [code.visualstudio.com](https://code.visualstudio.com/). The default options are fine.
 
@@ -28,9 +28,9 @@ Why type commands, when you could click? Commands are **fast**, they're **exact*
 
 📖 **Official docs:** [Getting started with GitHub](https://docs.github.com/en/get-started/start-your-journey).
 
-> **In its own words:** *"GitHub is a platform that supports your entire software development process, from planning work to deploying and operating software."* ([GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git))
+**What it is:** *"GitHub is a platform that supports your entire software development process, from planning work to deploying and operating software."* ([GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git))
 
-**In plain words:** GitHub keeps your code online, so a team can work on it together: see each other's changes, discuss them, and agree on what goes in. Many companies use GitHub, or a similar platform such as GitLab or Bitbucket. Anyone you share your GitHub link with can see what you've built.
+**Simply:** GitHub keeps your code online, so your team can share it, review it, and agree what goes in. Anyone you share your link with can see what you've built.
 
 **You're reading this guide on GitHub right now**, in a repo we made for you. To work in it, you need your own GitHub account.
 
@@ -46,16 +46,11 @@ Why type commands, when you could click? Commands are **fast**, they're **exact*
 
 ## 3. Git
 
-📖 **Official docs:** [*Pro Git*](https://git-scm.com/book/en/v2), Git's official book, free online. Chapter 1 explains what Git is and why it works the way it does.
+📖 **Official docs:** [*Pro Git*](https://git-scm.com/book/en/v2), Git's official book (free).
 
-> **In its own words:** *"Git is a version control system that tracks changes to files."* ([GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git)) And *"Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later."* ([Pro Git](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control))
+**What it is:** *"Git is a version control system that tracks changes to files."* ([GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git))
 
-**In plain words:** Git keeps the **history** of your code. Every time you save a snapshot, Git remembers what changed, who changed it, when, and (from your message) why. So you can:
-- see how your code got to where it is,
-- go back to any earlier version, if something breaks,
-- work on the same code as other people, without overwriting each other.
-
-**Git and GitHub are different things.** Git is a program that runs on your laptop, and keeps the history. GitHub *"builds on Git by hosting your Git projects, called repositories, in the cloud"*, so your team can share them. You'll use both, all the time.
+**Simply:** Git keeps the history of your code: what changed, who changed it, and when. You can go back to any earlier version, and work with others without overwriting each other. Git runs on your laptop; GitHub keeps a copy online for your team.
 
 **Install it:** [git-scm.com/downloads](https://git-scm.com/downloads). The default options are fine.
 
@@ -83,9 +78,9 @@ You do this once per laptop. Git writes your name and email into every snapshot 
 
 📖 **Official docs:** [About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories), and the [GitHub CLI manual](https://cli.github.com/manual/).
 
-> **In its own words:** a repository is *"a place where you can store your code, your files, and each file's revision history."* ([GitHub Docs](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories))
+**What it is:** a repository is *"a place where you can store your code, your files, and each file's revision history."* ([GitHub Docs](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories))
 
-**In plain words:** a **repo** is a project folder, with its whole history. At work, each project or service usually has its own repo. There are two copies: the one on GitHub, which the whole team shares, and a **clone** on your laptop, where you actually work. You make changes on your laptop, then send them to GitHub; you'll see how in [Part 2](2-save-and-share.md).
+**Simply:** a project folder, with its whole history. One copy is on GitHub, shared by the team; your **clone** is on your laptop, where you work.
 
 Yours has been made for you:
 

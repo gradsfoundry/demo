@@ -7,7 +7,7 @@ Next week you'll join the team and pick up your **first real task**.
 ## How each step works
 
 1. **📖 Official docs:** a link to the tool's own documentation, at the top of every step. Use it whenever you want more than this guide gives you.
-2. **What it is, in its own words:** the official definition, quoted, then **in plain words**, and why it matters at work. Read these properly: they're the part you'll still remember in a year.
+2. **What it is:** the official definition, quoted. Then **Simply:** the same thing in everyday words.
 3. **Then you do it**, on your own laptop. Each command is explained the same way: its official description first, then what it means for you.
 
 ## Your week

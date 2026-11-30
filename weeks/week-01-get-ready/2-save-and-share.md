@@ -10,9 +10,9 @@
 
 📖 **Official docs:** [*Pro Git*: recording changes](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository), and [writing Markdown on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
 
-> **In its own words:** *"A commit, or "revision", is an individual change to a file (or set of files)."* ([GitHub glossary](https://docs.github.com/en/get-started/learning-about-github/github-glossary))
+**What it is:** *"A commit, or "revision", is an individual change to a file (or set of files)."* ([GitHub glossary](https://docs.github.com/en/get-started/learning-about-github/github-glossary))
 
-**In plain words:** a **commit** is a snapshot of your work, saved in the history with a short message. Saving a file in VS Code only changes the file; it doesn't go into the history until you commit it. That's on purpose: you decide **which** changes go into each snapshot, and you describe them, so the history makes sense to the next person who reads it (often you, months later).
+**Simply:** a saved snapshot of your work, with a short message. Saving a file isn't enough: it only goes into the history when you commit it.
 
 This is what you'll do many times a day: **change → add → commit**. Two commands help you along the way: `git status` (what has changed?) and `git diff` (exactly which lines?).
 
@@ -82,9 +82,9 @@ Newest first. Each line is a commit. The oldest one is ours: it's how your repo 
 
 📖 **Official docs:** [*Pro Git*: working with remotes](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes).
 
-> **In GitHub's words:** *"To push means to send your committed changes to a remote repository on GitHub.com."* and *"Pull refers to when you are fetching in changes and merging them."* ([GitHub glossary](https://docs.github.com/en/get-started/learning-about-github/github-glossary))
+**What it is:** *"To push means to send your committed changes to a remote repository on GitHub.com."* ([GitHub glossary](https://docs.github.com/en/get-started/learning-about-github/github-glossary))
 
-**In plain words:** your commits are only on your laptop so far. If your laptop broke today, they'd be gone, and nobody else can see them. **Pushing** sends your commits to GitHub; **pulling** brings other people's commits down to you. That's how a team stays in step: everyone pushes their work to the shared copy on GitHub, and pulls everyone else's.
+**Simply:** your commits stay on your laptop until you push them. **Push** sends your work to GitHub; **pull** brings everyone else's work down to you.
 
 Send yours to GitHub:
 ```
@@ -110,7 +110,7 @@ git status
 ```text
 Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
 ```
-`git fetch`: *"Download objects and refs from another repository"*. In plain words: it downloads what's new on GitHub, **without changing your files**. Now Git knows two versions:
+`git fetch`: *"Download objects and refs from another repository"*. Simply: it downloads what's new on GitHub, **without changing your files**. Now Git knows two versions:
 - `main`: your branch, as it is on your laptop
 - `origin/main`: the same branch, as it is on GitHub (`origin` is *"the default name Git gives to the server you cloned from"*, here your repo on GitHub)
 

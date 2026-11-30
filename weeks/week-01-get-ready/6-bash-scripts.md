@@ -8,14 +8,11 @@
 
 ## 10. Bash scripts
 
-📖 **Official docs:** the [GNU Bash manual](https://www.gnu.org/software/bash/manual/bash.html), the official reference. It's long: use it to look things up, not to read from start to end.
+📖 **Official docs:** the [GNU Bash manual](https://www.gnu.org/software/bash/manual/bash.html).
 
-> **In its own words:** *"Bash is the shell, or command language interpreter, for the GNU operating system."* and *"A shell script is a text file containing shell commands."* ([Bash manual](https://www.gnu.org/software/bash/manual/bash.html))
+**What it is:** *"A shell script is a text file containing shell commands."* ([Bash manual](https://www.gnu.org/software/bash/manual/bash.html))
 
-**In plain words:** **bash** is the program that reads the commands you type in the Linux terminal, and runs them. (That kind of program is called a **shell**.) A **bash script** is a list of those commands, saved in a file. Instead of typing the same commands again and again, you run the script, and it:
-- does it **the same way every time**,
-- can be **shared** with your team, in Git,
-- can be run **by machines**. Servers and build systems run scripts all day: to set things up, test them, and ship them.
+**Simply:** **bash** is the program that runs the commands you type in the Linux terminal. A script saves those commands in a file, so they run the same way every time, can be shared in Git, and can be run by machines.
 
 ### Your first script
 

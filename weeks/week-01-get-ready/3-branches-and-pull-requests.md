@@ -10,13 +10,9 @@
 
 📖 **Official docs:** [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), and [*Pro Git*: branches in a nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
 
-**What it is, and why:** on a team, many people change the same code every day. If everyone changed the main version directly, one person's half-finished work would break it for everyone else, and mistakes would go in without anyone noticing. So nobody changes it directly. You make your change on a **branch**, ask for it to be checked with a **pull request**, and only then **merge** it in. Every change gets a second pair of eyes (and, later in your journey, automatic tests) before it reaches everyone.
+**What it is:** *"Pull requests are proposals to merge code changes into a project."* ([GitHub Docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests))
 
-In GitHub's words ([glossary](https://docs.github.com/en/get-started/learning-about-github/github-glossary), [about pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)):
-- **`main`**: *"The default development branch."*
-- **Branch**: *"A branch is a parallel version of a repository."* Your own copy to work on, without touching `main`.
-- **Pull request** (PR): *"Pull requests are proposals to merge code changes into a project."* It says: "here's my change, please look at it and add it to `main`".
-- **Merge**: *"Merging takes the changes from one branch … and applies them into another."*
+**Simply:** on a team, nobody changes `main` (the main version of the code) directly. You make your change on a **branch**, your own copy. You open a **pull request** so it can be checked. Then you **merge** it into `main`.
 
 ### Make a branch and a change
 
