@@ -373,7 +373,7 @@ You'll use Docker for its main job, packaging your own service, in week 3.
 
 > **In its own words:** *"Docker Desktop is a one-click-install application for your Mac, Linux, or Windows environment that lets you build, share, and run containerized applications and microservices."* ([Docker Docs](https://docs.docker.com/desktop/))
 
-**In plain words:** it's the Docker app for Windows. It does two things:
+**In plain words:** it's the app that runs Docker on your laptop (on Windows, for you). It does two things:
 - it runs the **Docker Engine** in the background: *"an open source containerization technology for building and containerizing your applications"* ([Docker Docs](https://docs.docker.com/engine/)). It's the part that actually downloads images and runs containers;
 - it gives you a **window** where you can see your containers and images, and stop or delete them with a click.
 
@@ -438,7 +438,7 @@ docker ps -a
 
 **In plain words:** Linux is an operating system, like Windows. It runs a large share of the world's servers and the cloud, and the containers you'll use on this journey run Linux. When something goes wrong on a server, there's no desktop to click around in: an engineer opens a terminal there and types commands to look around, read the logs, and fix it.
 
-You don't need hundreds of commands. A dozen cover most days, and that's all this step teaches.
+You don't need hundreds of commands. A dozen cover most days, plus enough vim to edit a file. That's all this step teaches.
 
 ### Start Ubuntu
 
@@ -492,6 +492,46 @@ rm old-todo.txt
 - `cp`: *"copy files and directories"*.
 - `mv`: *"move (rename) files"*. To Linux, moving and renaming are the same thing.
 - `rm`: *"remove files or directories"*. **There's no recycle bin**: deleted is gone.
+
+### Edit a file in the terminal: vim
+
+📖 **Official docs:** [vim.org](https://www.vim.org/), and Vim's own tutorial: type `vimtutor` once vim is installed.
+
+> **In its own words:** *"Vim is a highly configurable text editor built to make creating and changing any kind of text very efficient. It is included as "vi" with most UNIX systems"* ([vim.org](https://www.vim.org/))
+
+**In plain words:** on a server there's no VS Code, only a terminal, and vim (or the older **vi**) is the editor you'll usually find there. Git sometimes opens it too, for example to ask for a message when it merges. You don't need to master it: you need to open a file, change it, save, and get out.
+
+This Ubuntu container is kept small, so it has no editor. Install vim first:
+```bash
+apt update
+apt install -y vim
+```
+- `apt` is how you install software on Ubuntu: it's Ubuntu's **package manager**. `apt update` gets the latest list of software; `apt install -y vim` installs vim (`-y` answers "yes" for you).
+
+It takes under a minute. When you leave the container, vim goes with it (that's `--rm`), so next time you'd install it again. That's normal for containers. In week 3 you'll learn how to build an image with everything you need already in it.
+
+**Open a file:**
+```bash
+vim todo.txt
+```
+Vim has two **modes**, and that's what surprises everyone at first:
+- **Normal mode** is where vim starts. Keys are commands, not text.
+- **Insert mode** is for typing. Keys type text, like in any editor.
+
+| Press | What it does |
+|---|---|
+| `i` | start typing (Insert mode) |
+| `Esc` | stop typing (back to Normal mode) |
+| `:w` then **Enter** | save (*write*) |
+| `:q` then **Enter** | quit |
+| `:wq` then **Enter** | save and quit |
+| `:q!` then **Enter** | quit **without** saving |
+
+**Try it:** press `i`, type `learn vim` and press **Enter**, then press `Esc`, type `:wq` and press **Enter**. Then check it worked:
+```bash
+cat todo.txt
+```
+**Stuck in vim?** Press `Esc`, type `:q!` and press **Enter**. That always gets you out.
 
 ### Search a log: grep, the pipe, tail
 
@@ -700,6 +740,8 @@ The middle column is each command's official description, linked to its document
 | `rm` | [remove files or directories](https://manpages.ubuntu.com/manpages/noble/man1/rm.1.html) | delete (no recycle bin!) |
 | `grep WORD file` | [print lines that match patterns](https://manpages.ubuntu.com/manpages/noble/man1/grep.1.html) | show only the lines containing WORD |
 | `command \| wc -l` | [print newline, word, and byte counts for each file](https://manpages.ubuntu.com/manpages/noble/man1/wc.1.html) | count the lines a command prints |
+| `apt install -y vim` | [command-line interface](https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html) | install software on Ubuntu (run `apt update` first) |
+| `vim file` | [Vi IMproved, a programmer's text editor](https://manpages.ubuntu.com/manpages/noble/man1/vim.1.html) | edit a file in the terminal (`i` type, `Esc` stop, `:wq` save and quit, `:q!` quit without saving) |
 | `tail -f file` | [output the last part of files](https://manpages.ubuntu.com/manpages/noble/man1/tail.1.html) | watch a log as it grows (**Ctrl+C** to stop) |
 | `bash script.sh` | [Bash manual](https://www.gnu.org/software/bash/manual/bash.html) | run a script |
 | `exit` |  | leave the container |
@@ -708,6 +750,6 @@ The middle column is each command's official description, linked to its document
 
 When everything in **By the end of this week** is ticked, your repo has your commits, your notes, `about-me.md`, your three scripts, and two merged pull requests.
 
-**There's nothing to send us.** Your repo is checked automatically every time you push, so as soon as it's all there, week 1 is done.
+Your repo is checked automatically every time you push, so as soon as it's all there, week 1 is done.
 
 **Next week you'll join the team and get your first real task.** 🎉
