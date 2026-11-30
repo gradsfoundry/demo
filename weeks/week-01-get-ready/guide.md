@@ -211,8 +211,6 @@ git add notes.md
 git commit -m "Add what I learned about Git"
 ```
 
-A saved snapshot is called a **commit**.
-
 **See your history:**
 ```
 git log --oneline
@@ -244,8 +242,6 @@ You signed in with `gh auth login` in step 4, so it just works. (If it ever asks
 
 Open https://github.com/gradsfoundry/demo and refresh. `notes.md` is there, and your commits are in the history (click **commits**).
 
-`git push` sends your commits to GitHub.
-
 Do one more round on your own: add a few notes about your day to `notes.md`, each on its own line starting with `- `, then **add → commit → push**. Check it appears on GitHub.
 
 ### Get changes from GitHub: fetch and pull
@@ -264,16 +260,7 @@ Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
 - `main`: your branch, as it is on your laptop
 - `origin/main`: the same branch, as it is on GitHub (`origin` is Git's name for your repo on GitHub)
 
-**See what's coming, before you take it.** Which commits are new?
-```
-git log --oneline main..origin/main
-```
-```
-c81d2fa Update notes.md
-```
-(`main..origin/main` means "what's on GitHub that isn't on my laptop yet". GitHub named the commit for you when you edited on the website.)
-
-And exactly what changed?
+**See what's coming, before you take it:**
 ```
 git diff main origin/main
 ```
@@ -292,7 +279,7 @@ Fast-forward
 ```
 Look at `notes.md` in VS Code: the new line is there. `git pull` is **fetch, then bring the changes into your files**.
 
-Most days you'll just run `git pull`, especially before you start new work. When you want to look before you take, `git fetch` and `git diff main origin/main` are how.
+Most days you'll just run `git pull`, especially before you start new work.
 
 📖 **Go deeper:** [*Pro Git*: working with remotes](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes).
 
@@ -312,7 +299,7 @@ Most days you'll just run `git pull`, especially before you start new work. When
 ```
 git checkout -b add-about-me
 ```
-`git checkout -b` makes a new branch and moves you onto it. (Newer Git also has `git switch -c add-about-me`, which does the same thing.)
+`git checkout -b` makes a new branch and moves you onto it.
 
 Create a file `about-me.md` with a few lines about you: where you studied, what you'd like to build. Save it. Then:
 ```
@@ -390,11 +377,9 @@ The names can change a little between versions, but you'll always find these:
 
 | Where | What it shows |
 |---|---|
-| **Containers** (left menu) | Every container on your laptop: its **name** (Docker makes up a random one, like `nifty_euler`, unless you choose one), the **image** it came from, and whether it's **Running** or **Exited**. Buttons on each row **stop** ■ or **delete** 🗑 it. |
-| A container's page (click its name) | **Logs**: everything it printed. **Exec** or **Terminal**: a terminal inside it. **Files**: what's inside it. |
-| **Images** (left menu) | Every image you've downloaded, with its size. You can delete ones you no longer need. |
-| Bottom of the window | Whether the engine is running, and how much memory and CPU Docker is using. |
-| **Settings** ⚙ (top right) | Leave everything as it is for now. One useful option: **General → Start Docker Desktop when you sign in**, so it's always ready. |
+| **Containers** (left menu) | Every container on your laptop, and whether it's **Running** or **Exited**. Click one to see its **Logs**: everything it printed. 🗑 deletes it. |
+| **Images** (left menu) | Every image you've downloaded. |
+| Bottom of the window | Whether the engine is running. |
 
 Keep Docker Desktop open next to VS Code this week. Every time you run a `docker` command, look at what changes in the window.
 
@@ -415,15 +400,11 @@ Two words to remember:
 - A **container** is an image that's running, like an app you've opened. You can start many from one image, and throw them away when you're done.
 
 ```
-docker images
 docker ps -a
 ```
-- `docker images` lists the images on your laptop.
-- `docker ps -a` lists your containers, including stopped ones. (`docker ps` shows only the running ones.)
+`docker ps -a` lists your containers, including stopped ones.
 
-**Now look in Docker Desktop.** Under **Images** there's `hello-world`. Under **Containers** there's your hello-world container, **Exited**, with a made-up name. The terminal and the window show the same things: two ways to look at one Docker.
-
-Click the container's name and open **Logs**: it's the "Hello from Docker!" message it printed. Then delete it with 🗑. (The terminal way is `docker rm` followed by its name or ID.)
+**Now look in Docker Desktop → Containers.** The same hello-world container is there, **Exited**, with a name Docker made up. The terminal and the window are two ways to look at the same thing. Click it and open **Logs**: it's the message it printed. Then delete it with 🗑.
 
 📖 **Go deeper:** [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) and [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/), from Docker's own guide. Also the [Docker Desktop docs](https://docs.docker.com/desktop/).
 
@@ -431,161 +412,123 @@ Click the container's name and open **Logs**: it's the "Hello from Docker!" mess
 
 ## 9. Linux, inside an Ubuntu container
 
-**What it is, and why:** Linux is an operating system, like Windows. Most servers that run real software use **Linux**: websites, apps, the cloud, and almost every container. When something goes wrong on a server, there's no desktop to click around in: an engineer connects to a terminal and types commands to look around, read the logs and fix it. So you need to be comfortable there.
+**What it is, and why:** Linux is an operating system, like Windows. Most servers that run real software use **Linux**: websites, apps, the cloud, and almost every container. When something goes wrong on a server, there's no desktop to click around in: an engineer opens a terminal there and types commands to look around, read the logs, and fix it.
 
-You don't need hundreds of commands. About fifteen cover most days: moving around folders, working with files, and searching. That's what this step covers.
+You don't need hundreds of commands. A dozen cover most days, and that's all this step teaches.
 
-**Ubuntu** is one of the most popular kinds of Linux. Start an Ubuntu container, with your repo shared inside it. In the VS Code terminal, inside your repo folder:
+### Start Ubuntu
+
+**Ubuntu** is one of the most popular kinds of Linux. In the VS Code terminal, inside your repo folder:
 ```
 docker run -it --rm -v "${PWD}:/work" -w /work ubuntu
 ```
 ```
 root@3f2a1b9c4d5e:/work#
 ```
-The prompt has changed: you're in **Linux** now. Type commands here, just as before.
+The prompt has changed: you're in **Linux** now. Your repo folder is shared into the container as `/work`, so any file you make here also appears in VS Code, and the other way round. (`-it` gives you a terminal inside it; `--rm` throws the container away when you leave.)
 
-| Part | Meaning |
-|---|---|
-| `-it` | give me a terminal inside the container |
-| `--rm` | throw the container away when I leave |
-| `-v "${PWD}:/work"` | share my repo folder into the container, as `/work` |
-| `-w /work` | start in `/work` |
-| `ubuntu` | the image to use (it downloads the first time) |
-
-Because your repo is shared, every file you make in `/work` also appears in VS Code, and the other way round.
-
-Look at Docker Desktop → **Containers**: your Ubuntu container is there, **Running**. Leave it running while you work through this step.
-
-### Where am I, and what's here?
+### Find your way around
 
 ```bash
 pwd
 ls
-ls -l
-ls -a
 ```
-- `pwd` shows where you are: `/work`.
-- `ls` lists what's here. `ls -l` adds details (size, date). `ls -a` also shows hidden files, whose names start with `.` (like `.git`, where Git keeps your history).
-
-### Folders
+- `pwd` (**p**rint **w**orking **d**irectory): where am I? Here, `/work`.
+- `ls` (**l**i**s**t): what's in this folder?
 
 ```bash
 mkdir practice
 cd practice
-pwd
 cd ..
-pwd
 ```
-- `mkdir practice` makes a folder called `practice`.
-- `cd practice` goes into it. `cd ..` goes back up one level.
-- `cd /work` goes straight back to your repo, from anywhere. `cd ~` goes to your home folder.
+- `mkdir` (**m**a**k**e **dir**ectory) makes a folder. *Directory* is Linux's word for a folder.
+- `cd` (**c**hange **d**irectory) moves into a folder. `cd ..` goes back up one level.
 
-### Files
+Run `pwd` after each `cd` to see where you are. Getting lost is normal at first; `pwd` always tells you.
+
+### Work with files
 
 ```bash
 cd practice
-touch todo.txt
 echo "learn Linux" > todo.txt
-echo "learn bash scripts" >> todo.txt
 cat todo.txt
 ```
-- `touch todo.txt` makes an empty file.
-- `echo "..." > todo.txt` writes text into a file, **replacing** what was there. `>>` **adds** to the end instead.
-- `cat todo.txt` shows what's in a file.
+- `echo "text" > file` writes text into a file. (`>` **replaces** what's there; `>>` adds to the end.)
+- `cat file` shows what's in a file.
 
-Look at VS Code: `practice/todo.txt` is there too.
-
-### Copy, move, rename, delete
+Look in VS Code: `practice/todo.txt` is there.
 
 ```bash
-cp todo.txt todo-backup.txt
-mkdir old
-mv todo-backup.txt old/
-mv todo.txt plan.txt
-ls
-ls old
-rm old/todo-backup.txt
-rmdir old
+cp todo.txt backup.txt
+mv backup.txt old-todo.txt
+rm old-todo.txt
 ```
-- `cp A B` copies file A to B.
-- `mv A folder/` moves A into a folder. `mv A B` renames A to B. (Same command: moving and renaming are the same thing in Linux.)
-- `rm file` deletes a file. **There's no recycle bin**: deleted is gone.
-- `rmdir folder` deletes an empty folder. (`rm -r folder` deletes a folder and everything in it. Be careful with it.)
+- `cp` copies a file.
+- `mv` moves a file, or renames it (to Linux, they're the same thing).
+- `rm` deletes a file. **There's no recycle bin**: deleted is gone.
 
-### Find things: grep, the pipe, head and tail
+### Search a log: grep, the pipe, tail
 
-These you'll use every single day: to search logs, find things in code, and filter what commands print.
+Every service writes a **log**: a file where it notes what it's doing, one line at a time. When something goes wrong, the log is the first place an engineer looks. Real logs have thousands of lines, so you need to find the right ones quickly.
 
-Make a small log file to practise on. It's the kind of file a running service writes:
-```bash
-printf 'INFO server started\nINFO order 1001 placed\nERROR payment failed for order 1001\nINFO order 1002 placed\nWARN slow response\nERROR database timeout\nINFO order 1003 placed\n' > app.log
-cat app.log
+In VS Code, create `practice/app.log` and paste in these lines, the kind a real orders service writes:
+```
+INFO server started
+INFO order 1001 placed
+ERROR payment failed for order 1001
+INFO order 1002 placed
+ERROR database timeout
+INFO order 1003 placed
 ```
 
-**Search inside files with `grep`:**
+**`grep` shows only the lines that contain a word:**
 ```bash
 grep ERROR app.log
-grep -i error app.log
-grep -n ERROR app.log
-grep -c ERROR app.log
-grep -v INFO app.log
 ```
-- `grep TEXT FILE` shows only the lines that contain TEXT.
-- `-i` ignores upper and lower case. `-n` shows line numbers. `-c` counts the matching lines. `-v` shows the lines that **don't** match.
-
-Search every file in every folder at once:
-```bash
-grep -rn "learn" .
 ```
-`-r` means "look in every file, in every folder below here" (`.` means "here"). It finds `learn` in `plan.txt`. This is how engineers find where something is used in a project's code.
+ERROR payment failed for order 1001
+ERROR database timeout
+```
+Two lines, out of six. In a log of 10,000 lines, that's the difference between minutes and seconds.
 
-**Join commands with the pipe `|`:**
+**The pipe `|` sends one command's output into the next.** `wc -l` counts lines, so together they answer "how many errors?":
 ```bash
-cat app.log | grep order
 grep ERROR app.log | wc -l
-ls -l | grep txt
 ```
-- `|` sends one command's output into the next command, like a pipe carrying water.
-- `wc -l` counts lines. So `grep ERROR app.log | wc -l` means "how many errors?".
+```
+2
+```
+Small commands, joined with `|`, to answer a real question: that's how engineers use the terminal.
 
-**Look at the start or the end of a file:**
-```bash
-head -n 2 app.log
-tail -n 2 app.log
-```
-Logs grow at the bottom, so `tail` shows the newest lines. To **watch** a log as it grows:
+**`tail -f` watches a log as it grows.** New lines go at the bottom of a log, so `tail` shows the end of a file:
 ```bash
 tail -f app.log
 ```
-Now open `practice/app.log` in VS Code, add a line `ERROR something new`, and save. It appears in the terminal straight away. Press **Ctrl+C** to stop watching. When a service misbehaves, `tail -f` on its log is usually the first thing an engineer runs.
+Now add a line `ERROR card declined` to `app.log` in VS Code, and save. It appears in the terminal straight away. Press **Ctrl+C** to stop watching. When a service misbehaves, this is often the first command an engineer runs.
 
-### Two habits that save time
+### Three habits that save time
 
 - Press **Tab** while typing a file or folder name, and Linux finishes it for you.
-- Press **↑** to bring back your last command. `clear` clears the screen.
-- Any command with `--help` explains itself: `ls --help`.
+- Press **↑** to bring back your last command.
+- Add `--help` to any command, and it explains itself: `grep --help`.
 
 ### Leave the container
 
 ```bash
 exit
 ```
-You're back on Windows. Look at Docker Desktop → **Containers**: your Ubuntu container has **disappeared**. That's `--rm`: the container was thrown away, but your `practice` folder is still in VS Code: it was in your shared repo folder all along. **Anything outside `/work` is gone with the container.** That's how containers are meant to work.
+You're back on Windows. In Docker Desktop → **Containers**, your Ubuntu container has gone (that's `--rm`), but your `practice` folder is still in VS Code, because it was in your shared repo folder. **Anything outside `/work` is gone with the container.** That's how containers are meant to work: throw them away, and keep your files.
 
-📖 **Go deeper:** [The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners), Ubuntu's official tutorial. And remember `--help`: every command explains itself.
+📖 **Go deeper:** [The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners), Ubuntu's official tutorial. It covers these commands and many more.
 
 ---
 
 ## 10. Bash scripts
 
-### What they are, and why
-
-**Bash** is the program that reads the commands you type in the Linux terminal, and runs them. Everything you typed in step 9 went through bash.
-
-Typing the same commands again and again is slow, and easy to get wrong. A **bash script** is commands saved in a file, so they:
-- run **the same way every time**,
+**What it is, and why:** **bash** is the program that reads the commands you type in the Linux terminal, and runs them. A **bash script** is a list of those commands, saved in a file. Instead of typing the same commands again and again, you run the script, and it:
+- does it **the same way every time**,
 - can be **shared** with your team, in Git,
-- can be run **by machines**, not only people. Servers and build systems run scripts all day.
+- can be run **by machines**. Servers and build systems run scripts all day: to set things up, test them, and ship them.
 
 ### Your first script
 
@@ -595,13 +538,11 @@ In VS Code, create a folder `scripts` in your repo, and in it a file **`hello.sh
 # My first script: says hello.
 
 echo "Hello from my first script!"
-echo "Today is $(date +%A)."
 ```
 > ⚠️ **Before you save, look at the bottom-right corner of VS Code.** If it says **CRLF**, click it and choose **LF**. Windows ends lines differently from Linux, and bash can't read Windows line endings. If you forget, bash says `$'\r': command not found`. Switching to LF fixes it.
 
 - The first line, `#!/usr/bin/env bash`, says "run me with bash".
 - Lines starting with `#` are **comments**: notes for people. Bash skips them.
-- `$(date +%A)` runs a command (`date`) and puts its answer into the text.
 
 Start an Ubuntu container again (same command as in step 9) and run it:
 ```bash
@@ -609,12 +550,11 @@ bash scripts/hello.sh
 ```
 ```
 Hello from my first script!
-Today is Monday.
 ```
 
-### Give it something: `$1`
+### Give it input: `$1`
 
-Scripts can take input. Create **`scripts/greet.sh`**:
+Scripts are most useful when you can tell them what to work on. Create **`scripts/greet.sh`**:
 ```bash
 #!/usr/bin/env bash
 # Greets whoever you name: bash scripts/greet.sh Demo
@@ -632,24 +572,23 @@ echo "Hello, $name!"
 bash scripts/greet.sh Demo
 bash scripts/greet.sh
 ```
-- `$1` is the first word you type after the script's name. `name="$1"` keeps it in a **variable** called `name`, and `$name` uses it.
-- `if [ -z "$name" ]; then ... fi` runs the lines inside only if `name` is empty (`-z` means "is empty").
-- `exit 1` stops the script and says "something went wrong".
+- `$1` is the first word you type after the script's name. `name="$1"` keeps it in a **variable** called `name`; `$name` uses it.
+- `if [ -z "$name" ]` means "if `name` is empty". Then the script explains how to use it, and stops.
 
 ### Did it work? Exit codes
 
-Every command finishes with a number, its **exit code**: **0 means it worked**, anything else means it didn't. `echo $?` shows the last one:
+Every command finishes with a number, its **exit code**: **0 means it worked**, anything else means it didn't. `exit 1` in your script is how it says "that didn't work". `echo $?` shows the last command's exit code:
 ```bash
 bash scripts/greet.sh Demo
 echo $?
 bash scripts/greet.sh
 echo $?
 ```
-`0`, then `1`. This is how machines know whether a script worked.
+`0`, then `1`. You'll rarely look at this yourself, but machines always do: it's how an automated build knows whether each step worked, and whether to carry on.
 
 ### A script that does a job
 
-Every time you start something new, you make the same folders and files. Let a script do it. Create **`scripts/new-project.sh`**:
+Each time you start something new, you make the same folders and files. Let a script do it. Create **`scripts/new-project.sh`**:
 ```bash
 #!/usr/bin/env bash
 # Makes the folders and files for a new project: bash scripts/new-project.sh NAME
@@ -661,46 +600,29 @@ if [ -z "$name" ]; then
   exit 1
 fi
 
-if [ -d "$name" ]; then
-  echo "$name already exists. Pick another name."
-  exit 1
-fi
-
-mkdir -p "$name/notes" "$name/src"
+mkdir -p "$name/src"
 echo "# $name" > "$name/README.md"
-echo "Created $name/ with README.md, notes/ and src/"
+echo "Created $name/ with README.md and src/"
 ```
 ```bash
 bash scripts/new-project.sh weekend-plan
 ls weekend-plan
-cat weekend-plan/README.md
-bash scripts/new-project.sh weekend-plan
 ```
-- `[ -d "$name" ]` is true if a folder with that name already exists, so the script doesn't overwrite your work.
-- `mkdir -p` makes several folders at once, and doesn't complain if they exist.
+(`mkdir -p` makes a folder and the folders inside it, in one go.)
 
-You've just used `mkdir`, `echo`, `>`, a variable, `if` and exit codes together in one useful tool. That's what most scripts at work look like.
+That's `mkdir`, `echo`, `>`, a variable, `if` and an exit code, put together into one tool that saves you time. Most scripts at work are just like this, only longer.
 
-### Running a script with `./`
-
-On Linux servers you'll often see scripts run as `./hello.sh` instead of `bash hello.sh`. For that, the file must be allowed to run as a program. Try it on a copy inside the container:
-```bash
-cp scripts/hello.sh ~/hello.sh
-cd ~
-./hello.sh
-chmod +x hello.sh
-./hello.sh
-cd /work
-```
-The first `./hello.sh` says `Permission denied`. `chmod +x` gives the file permission to run, and then it works. (`bash hello.sh` works either way.)
+You'll also see scripts run as `./hello.sh` instead of `bash hello.sh`. That only works once the file is allowed to run as a program, with `chmod +x hello.sh`. `bash hello.sh` always works, so we use that.
 
 ### Save your scripts to GitHub
 
-Still inside the container, remove the test folders you made, then leave:
+Still inside the container, delete the practice folders, then leave:
 ```bash
 rm -r practice weekend-plan
 exit
 ```
+(`rm -r` deletes a folder and everything in it.)
+
 Now send your scripts through a branch and a pull request, just like step 7:
 ```
 git checkout -b add-scripts
@@ -719,55 +641,35 @@ git pull
 
 ---
 
-## Your Git commands
+## Your commands this week
 
 | Command | What it does |
 |---|---|
-| `gh auth login`, `gh auth status` | sign in to GitHub from the terminal, and check it |
+| **Git** | |
 | `git clone URL` | download a repo to your laptop |
-| `git status` | what has changed |
-| `git diff` | exactly which lines changed |
+| `git status` | what has changed? |
+| `git diff` | exactly which lines changed? |
 | `git add FILE` | pick a change for the next commit |
 | `git commit -m "message"` | save a snapshot, with a message |
 | `git log --oneline` | the history, newest first |
 | `git push` | send your commits to GitHub |
+| `git fetch`, then `git diff main origin/main` | see what's new on GitHub, before you take it |
 | `git pull` | get the latest from GitHub |
-| `git fetch` | see what's new on GitHub, without changing your files |
-| `git diff main origin/main` | exactly what's changed on GitHub, before you pull |
-| `git checkout -b NAME` | make a new branch and move to it |
+| `git checkout -b NAME` | make a new branch, and move onto it |
 | `git checkout main` | go back to `main` |
-| `git branch` | list your branches |
-
-## Your Docker commands
-
-| Command | What it does |
-|---|---|
+| **Docker** | |
 | `docker run hello-world` | check Docker works |
 | `docker run -it --rm -v "${PWD}:/work" -w /work ubuntu` | start an Ubuntu container, with this folder shared as `/work` |
-| `docker images` | list your images |
 | `docker ps -a` | list your containers |
-
-## Your Linux commands
-
-| Command | What it does |
-|---|---|
-| `pwd` | where am I? |
-| `ls`, `ls -l`, `ls -a` | what's here (with details, with hidden files) |
-| `cd folder`, `cd ..`, `cd ~` | move into a folder, up one, home |
-| `mkdir name`, `mkdir -p a/b` | make a folder (or several) |
-| `touch file` | make an empty file |
-| `echo "text" > file`, `>>` | write text into a file (replace, or add) |
-| `cat file` | show a file |
-| `cp a b` | copy |
-| `grep TEXT file`, `-i`, `-n`, `-c`, `-v`, `-rn TEXT .` | find lines containing TEXT (ignore case, line numbers, count, non-matching, every file) |
-| `command \| command` | send one command's output into the next |
-| `wc -l` | count lines |
-| `head -n 5`, `tail -n 5`, `tail -f` | first lines, last lines, watch a file grow |
-| `mv a b` | move or rename |
-| `rm file`, `rmdir folder`, `rm -r folder` | delete (no recycle bin!) |
-| `bash script.sh`, `./script.sh` | run a script |
-| `chmod +x script.sh` | allow a script to run as a program |
-| `echo $?` | the last command's exit code |
+| **Linux** | |
+| `pwd`, `ls`, `cd folder`, `cd ..` | where am I, what's here, move around |
+| `mkdir folder` | make a folder |
+| `echo "text" > file`, `cat file` | write a file, show a file |
+| `cp`, `mv`, `rm` | copy, move or rename, delete |
+| `grep WORD file` | show only the lines containing WORD |
+| `command \| wc -l` | count the lines a command prints |
+| `tail -f file` | watch a log as it grows (**Ctrl+C** to stop) |
+| `bash script.sh` | run a script |
 | `exit` | leave the container |
 
 ## Done?
