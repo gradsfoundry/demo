@@ -88,9 +88,11 @@ Yours has been made for you:
 
 It's **public**: anyone with the link can read it, which is how you'll show your work to others. But **only you can change it**. That's why you need the invitation below.
 
-### Accept the invitation
+### Accept the invitations
 
-GitHub has emailed you: *"invited you to collaborate on gradsfoundry/demo"*. Click **View invitation → Accept**. (Or open https://github.com/gradsfoundry/demo/invitations while signed in to GitHub.)
+GitHub has sent you two emails. Accept both:
+1. *"invited you to join the gradsfoundry organization"*: you're joining the company's GitHub, in the **grads** team. Click **Join gradsfoundry**. (Or open https://github.com/orgs/gradsfoundry/invitation while signed in.)
+2. *"invited you to collaborate on gradsfoundry/demo"*: this lets you change your own repo. Click **View invitation → Accept**. (Or open https://github.com/gradsfoundry/demo/invitations.)
 
 ### Sign in to GitHub from the terminal
 
