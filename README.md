@@ -45,9 +45,9 @@ This is a series of **6 weeks**, each one a step closer to being ready for indus
 |---|---|
 | **1** | **Get ready:** VS Code, Git, Linux, the terminal and bash 👈 *you are here* |
 | 2 | Start from a tiny Python service with a health check, then build up to the store's orders and payments services: test every API, and run it all with Docker |
-| 3 | Check, build and store every change automatically, with GitHub Actions |
+| 3 | CI/CD: check, build and store every change automatically, with GitHub Actions |
 | 4 | Add customer sign-in, with Keycloak |
-| 5 | Put it live on AWS, behind a load balancer |
+| 5 | Put it live on AWS |
 | 6 | Logs, monitoring and a live dashboard, then launch day |
 | ⭐ Bonus | **If you're interested, try this:** orders and payments trust each other with a shared secret, a password that never changes. See how to replace it with short-lived identities, so there's no secret to leak (SPIFFE/SPIRE) |
 
