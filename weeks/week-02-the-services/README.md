@@ -8,15 +8,9 @@
 >
 > Don't worry if Python is new to you. We start with the smallest service there is, and build up from there.
 >
+> You'll work with Gokul, who works on the same services. I'll set your task each week.
+>
 > Kavya
-
-## Your team
-
-| | |
-|---|---|
-| **Kavya** | Team lead. Sets your task each week. |
-| **Gokul** | Your teammate. Works on the same services as you. |
-| **You** | Engineer on the Cloud Native Platform team, working on orders and payments. |
 
 ## This week's task
 
