@@ -30,7 +30,12 @@ Knowing how to crack an egg, measure flour and set a timer are **skills**. Bakin
 
 ## It's not about writing code anymore
 
-AI already writes code faster, and often cleaner, than most of us. What matters now is understanding the **system, end to end**: how the pieces fit together, what's safe to ship, and how to fix it when it breaks. AI can hand you a function. It can't own the outcome. That's the part you'll learn here, and it holds up whatever language, tool or AI model comes next.
+AI already writes code faster, and often cleaner, than most of us. What matters now is understanding the **system, end to end**, and that's called **systems thinking**:
+- **How the pieces fit together.** Real software is never one program. It's services calling each other, a database, a login, a pipeline, the cloud. Most of the hard problems, and most of the outages, happen where those pieces **join**: the integration.
+- **What's safe to ship**, and what a change might break somewhere else.
+- **How to fix it when it breaks**, when nobody yet knows which piece is at fault.
+
+AI can hand you a function. It can't own the whole system, or the outcome. That's the part you'll learn here, and it holds up whatever language, tool or AI model comes next.
 
 ## Your journey
 
