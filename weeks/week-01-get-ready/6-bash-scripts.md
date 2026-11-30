@@ -35,7 +35,9 @@ Start an Ubuntu container again (same command as in step 9, [Part 5](5-linux.md)
 ```bash
 bash scripts/hello.sh
 ```
-```
+
+**You'll see:**
+```text
 Hello from my first script!
 ```
 
@@ -55,6 +57,8 @@ fi
 
 echo "Hello, $name!"
 ```
+
+**Run it:**
 ```bash
 bash scripts/greet.sh Demo
 bash scripts/greet.sh
@@ -91,6 +95,8 @@ mkdir -p "$name/src"
 echo "# $name" > "$name/README.md"
 echo "Created $name/ with README.md and src/"
 ```
+
+**Run it:**
 ```bash
 bash scripts/new-project.sh weekend-plan
 ls weekend-plan

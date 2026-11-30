@@ -63,7 +63,9 @@ In the VS Code terminal:
 ```
 docker run hello-world
 ```
-```
+
+**You'll see:**
+```text
 Hello from Docker!
 This message shows that your installation appears to be working correctly.
 ```

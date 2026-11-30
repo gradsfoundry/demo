@@ -63,7 +63,9 @@ Why type commands, when you could click? Commands are **fast**, they're **exact*
 ```
 git --version
 ```
-```
+
+**You'll see something like:**
+```text
 git version 2.47.1.windows.1
 ```
 Any version number means it works.
@@ -117,7 +119,9 @@ It shows a one-time code, like `ABCD-1234`. Press **Enter**: your browser opens.
 ```
 gh auth status
 ```
-```
+
+**You'll see something like:**
+```text
 ✓ Logged in to github.com account demo-grad
 ```
 (It shows your own username.) That's it: from now on, `git push` and `git pull` work without asking for a password.

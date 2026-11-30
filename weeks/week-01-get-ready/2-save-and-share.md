@@ -26,7 +26,9 @@ This is what you'll do many times a day: **change → add → commit**. Two comm
 ```
 git status
 ```
-```
+
+**You'll see:**
+```text
 Untracked files:
         notes.md
 ```
@@ -61,7 +63,9 @@ git commit -m "Add what I learned about Git"
 ```
 git log --oneline
 ```
-```
+
+**You'll see something like:**
+```text
 4f2a91c (HEAD -> main) Add what I learned about Git
 9b1c3e0 Start my week 1 notes
 a03b7de Welcome
@@ -101,7 +105,9 @@ Your laptop doesn't know yet. Ask GitHub what's new:
 git fetch
 git status
 ```
-```
+
+**You'll see something like:**
+```text
 Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
 ```
 `git fetch`: *"Download objects and refs from another repository"*. In plain words: it downloads what's new on GitHub, **without changing your files**. Now Git knows two versions:
@@ -112,7 +118,9 @@ Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
 ```
 git diff main origin/main
 ```
-```
+
+**You'll see:**
+```text
 +- Edited on GitHub.
 ```
 The `+` means "this line will be added". (Press **q** to close it if it fills the screen.)
@@ -121,7 +129,9 @@ The `+` means "this line will be added". (Press **q** to close it if it fills th
 ```
 git pull
 ```
-```
+
+**You'll see:**
+```text
 Fast-forward
  notes.md | 1 +
 ```

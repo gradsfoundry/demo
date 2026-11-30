@@ -24,7 +24,9 @@ In the VS Code terminal, inside your repo folder:
 ```
 docker run -it --rm -v "${PWD}:/work" -w /work ubuntu
 ```
-```
+
+**You'll see something like:**
+```text
 root@3f2a1b9c4d5e:/work#
 ```
 The prompt has changed: you're in **Linux** now. Your repo folder is shared into the container as `/work`, so any file you make here also appears in VS Code, and the other way round. (`-it` gives you a terminal inside it; `--rm` throws the container away when you leave.)
@@ -127,7 +129,9 @@ INFO order 1003 placed
 ```bash
 grep ERROR app.log
 ```
-```
+
+**You'll see:**
+```text
 ERROR payment failed for order 1001
 ERROR database timeout
 ```
@@ -137,7 +141,9 @@ Two lines, out of six. In a log of 10,000 lines, that's the difference between m
 ```bash
 grep ERROR app.log | wc -l
 ```
-```
+
+**You'll see:**
+```text
 2
 ```
 Small commands, joined with `|`, to answer a real question: that's how engineers use the terminal.
