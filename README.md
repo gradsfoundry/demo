@@ -62,4 +62,4 @@ Everything else, you'll add yourself.
 
 ## 👉 Start here
 
-**[Week 1: Get ready](weeks/week-01-get-ready/guide.md)**
+**[Week 1: Get ready](weeks/week-01-get-ready/README.md)**
