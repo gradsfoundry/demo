@@ -71,7 +71,6 @@ PRODUCTS = load_products()
 
 class User(BaseModel):
     username: str
-    roles: list[str]
 
 
 keycloak_keys = jwt.PyJWKClient(AUTH_JWKS_URL)
@@ -90,8 +89,7 @@ def current_user(authorization: str = Header(default="")):
         raise HTTPException(status_code=401, detail="token expired: sign in again")
     except jwt.PyJWTError as e:
         raise HTTPException(status_code=401, detail=f"invalid token: {e}")
-    return User(username=claims["preferred_username"],
-                roles=claims.get("realm_access", {}).get("roles", []))
+    return User(username=claims["preferred_username"])
 
 
 # ---- The API ----
@@ -127,8 +125,6 @@ def get_product(product_id: int):
 
 @app.post("/orders", status_code=201)
 def place_order(request: OrderRequest, user: User = Depends(current_user)):
-    if "customer" not in user.roles:
-        raise HTTPException(status_code=403, detail="only customers can place orders")
     product = PRODUCTS.get(request.product_id)
     if product is None:
         raise HTTPException(status_code=404, detail=f"no product with id {request.product_id}")
@@ -150,11 +146,9 @@ def place_order(request: OrderRequest, user: User = Depends(current_user)):
 
 @app.get("/orders")
 def list_orders(user: User = Depends(current_user)):
-    """Customers see their own orders. Staff see every order."""
+    """The signed-in customer's own orders."""
     with Session(engine) as db:
-        query = select(Order).order_by(Order.id)
-        if "staff" not in user.roles:
-            query = query.where(Order.customer == user.username)
+        query = select(Order).where(Order.customer == user.username).order_by(Order.id)
         return [as_dict(order) for order in db.scalars(query)]
 
 

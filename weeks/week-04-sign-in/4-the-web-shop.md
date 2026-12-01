@@ -31,10 +31,9 @@ Open **http://localhost:3000**. You'll see the products, and a **Sign in** butto
 
 1. Click **Sign in**. You're sent to **Keycloak's** login page: look at the address bar, it's `localhost:8080` now. The shop never sees your password.
 2. Sign in as **asha**, password **asha-password**.
-3. You're sent back to the shop, signed in as **asha (customer)**.
+3. You're sent back to the shop, **signed in as asha**.
 4. Place an order. It appears under **My orders**.
 5. **Sign out**, sign in as **ravi** (`ravi-password`), and order something: Ravi only sees **his** orders.
-6. Sign out, and sign in as **meera** (`meera-password`). There's no order form (staff don't buy), and the table says **Every order (staff view)**.
 
 ### What just happened
 
@@ -51,9 +50,11 @@ sequenceDiagram
   B->>O: 6. GET /orders, Authorization: Bearer token
   O->>B: 7. Asha's orders
 ```
-This is the **authorization code flow** of OpenID Connect: how almost every "Sign in" button on the web works. Two extra safety features in it:
-- **PKCE** (steps 1 and 4): the browser makes a one-time secret at the start, and must prove it at the end. Someone who steals the code on its way back can't use it. ([PKCE, at oauth.net](https://oauth.net/2/pkce/))
-- **CORS**: the shop (`localhost:3000`) and orders (`localhost:8000`) are different addresses, and browsers only let a page call a different address if that address agrees. Orders agrees for the shop, and only the shop: that's the CORS line you saw in Part 3. ([CORS, on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS))
+This is the **authorization code flow** of OpenID Connect: how almost every "Sign in" button on the web works.
+
+Good to know, in one line each:
+- **PKCE**: a one-time secret the browser proves at step 4, so a stolen code is useless. ([oauth.net](https://oauth.net/2/pkce/))
+- **CORS**: browsers only let the shop (`localhost:3000`) call orders (`localhost:8000`) because orders says it may. ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS))
 
 ### See the token travel
 

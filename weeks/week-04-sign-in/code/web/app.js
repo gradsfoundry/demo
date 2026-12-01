@@ -87,9 +87,8 @@ async function showProducts() {
   $("product").innerHTML = products.map((p) => `<option value="${p.id}">${p.name} (₹${p.price})</option>`).join("");
 }
 
-async function showOrders(isStaff) {
-  $("orders-title").textContent = isStaff ? "Every order (staff view)" : "My orders";
-  table($("orders"), await api("/orders"), ["id", "customer", "product_id", "quantity", "total", "status"]);
+async function showOrders() {
+  table($("orders"), await api("/orders"), ["id", "product_id", "quantity", "total", "status"]);
 }
 
 // ---- Start ----
@@ -107,22 +106,19 @@ async function start() {
       return;
     }
     const me = claims(token);
-    const roles = me.realm_access?.roles?.filter((r) => r === "customer" || r === "staff") || [];
-    const isStaff = roles.includes("staff");
-    $("who").innerHTML = `Signed in as <b>${me.preferred_username}</b> (${roles.join(", ")}) <button id="sign-out">Sign out</button>`;
+    $("who").innerHTML = `Signed in as <b>${me.preferred_username}</b> <button id="sign-out">Sign out</button>`;
     $("sign-out").onclick = signOut;
     $("signed-in").hidden = false;
-    $("order-form").hidden = isStaff;  // staff can look, not buy
     $("order-form").onsubmit = async (e) => {
       e.preventDefault();
       $("error").textContent = "";
       try {
         await api("/orders", { method: "POST", body: JSON.stringify({
           product_id: Number($("product").value), quantity: Number($("quantity").value), card_number: $("card").value }) });
-        await showOrders(isStaff);
+        await showOrders();
       } catch (err) { $("error").textContent = err.message; }
     };
-    await showOrders(isStaff);
+    await showOrders();
   } catch (err) {
     $("error").textContent = err.message;
   }

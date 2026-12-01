@@ -18,9 +18,8 @@ def fake_charge(order_id, amount, card_number):
 main.charge = fake_charge
 
 # Stand-ins for signed-in people, so the tests don't need Keycloak running.
-ASHA = main.User(username="asha", roles=["customer"])
-RAVI = main.User(username="ravi", roles=["customer"])
-MEERA = main.User(username="meera", roles=["staff"])
+ASHA = main.User(username="asha")
+RAVI = main.User(username="ravi")
 
 
 def signed_in_as(user):
@@ -73,22 +72,12 @@ def test_quantity_must_be_positive():
     assert place(quantity=-3).status_code == 422
 
 
-def test_staff_cant_place_orders():
-    signed_in_as(MEERA)
-    assert place().status_code == 403
-
-
 def test_customers_list_only_their_own_orders():
     signed_in_as(RAVI)
     place()
     signed_in_as(ASHA)
-    assert all(o["customer"] == "asha" for o in client.get("/orders").json())
-
-
-def test_staff_list_every_order():
-    signed_in_as(MEERA)
-    customers = {o["customer"] for o in client.get("/orders").json()}
-    assert {"asha", "ravi"} <= customers
+    orders = client.get("/orders").json()
+    assert orders and all(o["customer"] == "asha" for o in orders)
 
 
 def test_no_token_is_refused():

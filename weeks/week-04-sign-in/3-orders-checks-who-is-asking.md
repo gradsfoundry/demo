@@ -18,13 +18,13 @@ Before running someone else's code, read what they changed. That's what a **code
 git diff services/orders/main.py
 ```
 (Press **q** to close it.) Lines starting with `+` are new; `-` were removed. Look for:
-- **`current_user`**: almost the same as your skeleton's `/me`. It reads the token, checks it, and returns the user's name and roles. Any endpoint that says `user: User = Depends(current_user)` only runs for a signed-in user.
+- **`current_user`**: almost the same as your skeleton's `/me`. It reads the token, checks it, and returns the user's name. Any endpoint that says `user: User = Depends(current_user)` only runs for a signed-in user.
 - **`Order` has a new column, `customer`**: who placed it.
-- **`place_order`**: only `customer`s may order (staff get **403**), and the order is saved with the customer's name.
-- **`list_orders`**, new: `GET /orders`. Customers get their own orders; staff get every order.
+- **`place_order`**: the order is saved with the customer's name.
+- **`list_orders`**, new: `GET /orders`, the signed-in customer's own orders.
 - **CORS**, near the top: lets the web shop (Part 4) call orders from the browser.
 
-**`401` or `403`?** **401 Unauthorized** means "I don't know who you are" (no token, or a bad one). **403 Forbidden** means "I know who you are, and you're not allowed".
+No token, or a bad one, gets **401 Unauthorized**: "I don't know who you are".
 
 Keep `get_order` in mind (`GET /orders/{order_id}`). You'll come back to it in Part 5.
 
@@ -63,7 +63,6 @@ Get a token for each user (they last five minutes: if one expires, run its line 
 ```
 python tools/sign-in.py asha
 python tools/sign-in.py ravi
-python tools/sign-in.py meera
 ```
 Then, from the top of your repo:
 
@@ -73,8 +72,6 @@ Then, from the top of your repo:
 | Asha | place an order | `curl -X POST -H "Content-Type: application/json" -H @token-asha.txt -d @services/orders/requests/order.json http://localhost:8000/orders` | `{"id":1,"customer":"asha",...,"status":"paid"}` |
 | Ravi | place an order | `curl -X POST -H "Content-Type: application/json" -H @token-ravi.txt -d @services/orders/requests/order-declined.json http://localhost:8000/orders` | `{"id":2,"customer":"ravi",...,"status":"payment declined"}` |
 | Asha | list her orders | `curl -H @token-asha.txt http://localhost:8000/orders` | **only** order 1 |
-| Meera | list orders | `curl -H @token-meera.txt http://localhost:8000/orders` | **both** orders: she's staff |
-| Meera | place an order | `curl -X POST -H "Content-Type: application/json" -H @token-meera.txt -d @services/orders/requests/order.json http://localhost:8000/orders` | `{"detail":"only customers can place orders"}` (**403**) |
 
 The log now says **who** ordered:
 ```
@@ -95,10 +92,10 @@ cd ../..
 
 **You'll see something like:**
 ```text
-test_main.py ...........                                                 [100%]
-============================== 11 passed in 0.41s ==============================
+test_main.py .........                                                   [100%]
+============================== 9 passed in 0.42s ===============================
 ```
-Open `test_main.py`, and look at `signed_in_as`. The tests don't need Keycloak running: they tell FastAPI to skip the token check, and pretend a request comes from Asha, Ravi or Meera. Like `fake_charge` for payments in week 2, it tests **one piece at a time**.
+Open `test_main.py`, and look at `signed_in_as`. The tests don't need Keycloak running: they tell FastAPI to skip the token check, and pretend a request comes from Asha or Ravi. Like `fake_charge` for payments in week 2, it tests **one piece at a time**.
 
 Commit:
 ```

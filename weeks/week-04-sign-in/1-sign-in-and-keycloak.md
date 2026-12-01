@@ -10,14 +10,13 @@
 
 📖 **Official docs:** [OAuth 2.0](https://oauth.net/2/), [How OpenID Connect works](https://openid.net/developers/how-connect-works/), and [Introduction to JWT](https://www.jwt.io/introduction).
 
-Signing in sounds simple, but every company gets it wrong at least once, so they all use the same few standards. Four ideas:
+Signing in sounds simple, but every company gets it wrong at least once, so they all use the same few standards. Three ideas:
 
 | | What it is | Simply |
 |---|---|---|
 | **OAuth 2.0** | *"OAuth 2.0 is the industry-standard protocol for authorization."* ([oauth.net](https://oauth.net/2/)) | the rules for how an app gets a **token** that lets it act for a user, without ever seeing their password |
 | **OpenID Connect** | *"OpenID Connect is an interoperable authentication protocol based on the OAuth 2.0 framework of specifications (IETF RFC 6749 and 6750)."* ([openid.net](https://openid.net/developers/how-connect-works/)) | OAuth 2.0, plus a standard way to say **who** the user is. "Sign in with Google" is OpenID Connect |
 | **JWT** | *"JSON Web Token (JWT) is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object."* ([jwt.io](https://www.jwt.io/introduction)) | the **token** itself: who you are, your roles, and when it expires, **signed**, so nobody can change it |
-| **Roles** | *"Roles identify a type or category of user."* ([Keycloak docs](https://www.keycloak.org/docs/latest/server_admin/index.html)) | what kind of user you are, so a service knows what you're allowed to do. Ours: `customer` and `staff` |
 
 Two words people mix up:
 - **Authentication**: proving **who** you are (signing in).
@@ -31,7 +30,7 @@ flowchart LR
   U -->|"3. sends the token with each request"| O["orders"]
   O -->|"4. checks the signature, using Keycloak's public key"| K
 ```
-The important part is step 4. Orders never sees Asha's password. It only checks that the token was really **signed by Keycloak**, hasn't **expired**, and says what **role** she has.
+The important part is step 4. Orders never sees Asha's password. It only checks that the token was really **signed by Keycloak**, and hasn't **expired**. Then it knows it's Asha.
 
 ---
 
@@ -54,9 +53,9 @@ This week's files are in `weeks/week-04-sign-in/code`. In VS Code's file panel, 
 - `tools/`: a small helper you'll use in Part 2.
 
 Open `keycloak/shop-realm.json`, and look around. A **realm** is one separate set of users and settings. Ours has:
-- two **roles**: `customer` and `staff`;
+- one **role**: `customer`;
 - one **client**, `shop-app`: an app that's allowed to sign people in (the shop's website and mobile app);
-- three test **users**: `asha` and `ravi` (customers), and `meera` (staff).
+- two test **users**, both customers: `asha` and `ravi`.
 
 (Real passwords never go in Git. These are made-up test users, for your laptop only.)
 
@@ -114,8 +113,8 @@ Keycloak opens on its own **master** realm, which is for managing Keycloak itsel
 
 | Where | What you'll find |
 |---|---|
-| **Users** | `asha`, `ravi` and `meera`. Click one, then **Role mapping**: Asha and Ravi have `customer`, Meera has `staff` |
-| **Realm roles** | `customer` and `staff`, with their descriptions |
+| **Users** | `asha` and `ravi`. Click one, then **Role mapping**: both have the `customer` role |
+| **Realm roles** | `customer` (Keycloak also adds a few of its own, starting `default-roles` and `offline_access`: ignore those) |
 | **Clients** | `shop-app`: the shop's web page and app. This is who is allowed to ask for tokens |
 | **Realm settings → Tokens** | **Access Token Lifespan**: 5 minutes. Tokens are short-lived on purpose (Part 5) |
 

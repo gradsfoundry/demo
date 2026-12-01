@@ -68,25 +68,25 @@ E       AssertionError: assert 200 == 404
 E        +  where 200 = <Response [200 OK]>.status_code
 
 FAILED test_main.py::test_customers_cant_see_each_others_orders - AssertionError: assert 200 == 404
-========================= 1 failed, 11 passed in 0.46s =========================
+========================= 1 failed, 9 passed in 0.33s ==========================
 ```
 Asha got **200** (here's the order) where she should have got **404**.
 
-Now fix `get_order`. A customer may only see an order if it's **theirs**; staff may see any order. Try it yourself first: you need one condition, using `order.customer`, `user.username` and `user.roles`.
+Now fix `get_order`. A customer may only see an order if it's **theirs**. Try it yourself first: you need one more condition, comparing `order.customer` with `user.username`.
 
 <details><summary>Hint: the fix</summary>
 
 ```python
         order = db.get(Order, order_id)
-        if order is None or (order.customer != user.username and "staff" not in user.roles):
+        if order is None or order.customer != user.username:
             raise HTTPException(status_code=404, detail=f"no order with id {order_id}")
         return as_dict(order)
 ```
 </details>
 
-Run the tests again: **12 passed**.
+Run the tests again: **10 passed**.
 
-**Why 404, not 403?** A 403 would tell Asha "that order exists, you just can't see it", which is already a small leak. A 404 tells her nothing: as far as she can tell, there is no such order.
+(It answers **404**, "no such order", rather than "not yours", so Asha can't even tell that order exists.)
 
 Rebuild orders, and try the attack again:
 ```
@@ -124,7 +124,7 @@ Why make tokens expire so soon? A token is like a key. If one leaks (into a log,
 
 ## 12. Update ARCHITECTURE.md
 
-Add **How a request proves who's asking**, in your own words: Keycloak, the token and what's in it, how orders checks it, and the difference between customers and staff. Add the web shop and Keycloak to your diagram of the system. Then branch, commit, push, pull request, merge, as usual.
+Add **How a request proves who's asking**, in your own words: Keycloak, the token and what's in it, how orders checks it, and how each customer only sees their own orders. Add the web shop and Keycloak to your diagram of the system. Then branch, commit, push, pull request, merge, as usual.
 
 ---
 

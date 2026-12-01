@@ -7,10 +7,6 @@
       {
         "name": "customer",
         "description": "Can place orders, and see their own"
-      },
-      {
-        "name": "staff",
-        "description": "Can see every order"
       }
     ]
   },
@@ -68,24 +64,6 @@
       ],
       "realmRoles": [
         "customer"
-      ]
-    },
-    {
-      "username": "meera",
-      "enabled": true,
-      "email": "meera@example.com",
-      "emailVerified": true,
-      "firstName": "Meera",
-      "lastName": "Staff",
-      "credentials": [
-        {
-          "type": "password",
-          "value": "meera-password",
-          "temporary": false
-        }
-      ],
-      "realmRoles": [
-        "staff"
       ]
     }
   ]

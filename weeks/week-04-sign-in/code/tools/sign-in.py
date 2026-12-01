@@ -6,9 +6,9 @@ It asks Keycloak for a token (with the user's password), shows what's inside
 the token, and saves an "Authorization: Bearer ..." header in token-asha.txt.
 Then any curl command can send it with:  -H @token-asha.txt
 
-Test users (see keycloak/shop-realm.json):
-    asha, ravi    customers   password: asha-password, ravi-password
-    meera         staff       password: meera-password
+Test users (see keycloak/shop-realm.json), both customers:
+    asha    password: asha-password
+    ravi    password: ravi-password
 
 Real apps sign people in through the browser (like the web shop on port 3000).
 This "password" shortcut is only for testing from the terminal.
@@ -24,7 +24,7 @@ import urllib.request
 KEYCLOAK = "http://localhost:8080/realms/shop"
 
 if len(sys.argv) != 2:
-    sys.exit("Usage: python tools/sign-in.py USERNAME   (asha, ravi or meera)")
+    sys.exit("Usage: python tools/sign-in.py USERNAME   (asha or ravi)")
 username = sys.argv[1]
 
 form = urllib.parse.urlencode({

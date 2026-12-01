@@ -24,7 +24,7 @@ Saved in token-asha.txt. Use it with:  curl -H @token-asha.txt ...
 ```
 Those lines are **claims**: facts the token states about Asha.
 - `iss` (*issuer*): who made the token. Services only trust tokens from issuers they know.
-- `preferred_username` and `roles`: who she is, and what kind of user.
+- `preferred_username` and `roles`: who she is, and what kind of user (all our users are `customer`s).
 - `exp` (*expires*): five minutes from now. After that, the token is worthless.
 
 ### Look at the token itself
@@ -93,7 +93,7 @@ In your second terminal, at the top of your repo, try it three ways:
 |---|---|---|
 | no token | `curl http://localhost:8000/me` | `{"detail":"sign in first: no token"}` |
 | Asha's token | `curl -H @token-asha.txt http://localhost:8000/me` | `{"username":"asha","roles":["customer"]}` |
-| Meera's token | `python tools/sign-in.py meera`, then `curl -H @token-meera.txt http://localhost:8000/me` | `{"username":"meera","roles":["staff"]}` |
+| Ravi's token | `python tools/sign-in.py ravi`, then `curl -H @token-ravi.txt http://localhost:8000/me` | `{"username":"ravi","roles":["customer"]}` |
 
 (If Asha's token has expired since, run `python tools/sign-in.py asha` again. Tokens only last five minutes.)
 
@@ -103,7 +103,7 @@ In your second terminal, at the top of your repo, try it three ways:
 ```text
 {"detail":"invalid token: Signature verification failed"}
 ```
-One letter, and the token is worthless. That's what stops anyone forging a token that says `"roles": ["staff"]`. Get a fresh one: `python tools/sign-in.py asha`.
+One letter, and the token is worthless. That's what stops anyone forging a token that says they're someone else. Get a fresh one: `python tools/sign-in.py asha`.
 
 Stop the skeleton (**Ctrl+C**), and run its test, to check nothing broke:
 ```
