@@ -61,7 +61,7 @@ Open `keycloak/shop-realm.json`, and look around. A **realm** is one separate se
 
 ### Add Keycloak to Compose
 
-Add this to `compose.yaml`, under `services:`, next to `db:` (same indentation as `db:`):
+Open `compose.yaml`. Near the bottom there's a line `volumes:`, with no spaces in front of it. Add this **just above** that line, so it's the last service (indented by two spaces, like `db:`), with an empty line before `volumes:`:
 ```yaml
   keycloak:
     image: quay.io/keycloak/keycloak:26.8

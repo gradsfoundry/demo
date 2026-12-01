@@ -10,7 +10,7 @@
 
 The web team has built the shop's page. It's tiny: one HTML page and some JavaScript, served by **nginx** (a popular web server) in its own container. You don't need to change it, but it's worth reading: `app.js` is commented step by step.
 
-Copy `weeks/week-04-sign-in/code/web` into your `services` folder, so you have `services/web`. Then add it to `compose.yaml`, under `services:`:
+Copy `weeks/week-04-sign-in/code/web` into your `services` folder, so you have `services/web`. Then add it to `compose.yaml`, the same way as Keycloak: **just above** the `volumes:` line at the bottom, with an empty line before `volumes:`:
 ```yaml
   web:
     build: services/web

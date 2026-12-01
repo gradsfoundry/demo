@@ -91,10 +91,12 @@ Run the tests again: **10 passed**.
 Rebuild orders, and try the attack again:
 ```
 cd ../..
-docker compose up -d --build orders
+docker compose up -d --build --force-recreate orders
 python tools/sign-in.py asha
 curl -H @token-asha.txt http://localhost:8000/orders/ID
 ```
+`--build` rebuilds the orders image with your fix; `--force-recreate` makes sure the running container is really **replaced** by a new one. (Without it, Compose sometimes keeps the old container running, and you'd be testing your old code.)
+
 `{"detail":"no order with id 3"}`. Fixed. Commit, push, and open a pull request:
 ```
 git add services/orders
